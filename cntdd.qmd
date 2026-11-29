@@ -1,55 +1,253 @@
 ---
-title: "Pacote contabiliDados"
-subtitle: "Utilitários para nossas atividades"
+title: "Pacote contabilidados"
+subtitle: "Uma base, várias análises: indicadores contábeis e financeiros em R"
+description: "Pacote R do ContabiliDados, disponível no CRAN: 40 funções de indicadores e análises (liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro, EVA e WACC), análise horizontal e vertical e um explorador interativo."
 listing:
-  - id: utils
-    contents: pacotes/utils/*/*.qmd
-    type: grid
-    fields: [image, date, title, subtitle, categories, author, reading-time]  
-    sort: "date desc"
-    categories: unnumbered
-    sort-ui: true
-    filter-ui: true
-    page-size: 3
-  - id: stats
-    contents: pacotes/stats/*/*.qmd
+  - id: tutoriais
+    contents: pacotes/*/*/*.qmd
     type: default
-    fields: [image, date, title, subtitle, categories, author, reading-time]
+    fields: [image, date, title, subtitle, categories]
     sort: "date desc"
-    categories: unnumbered
-    sort-ui: true
-    filter-ui: true
-    page-size: 3
-  - id: indices
-    contents: pacotes/indices/*/*.qmd
-    type: default
-    fields: [image, date, title, subtitle, categories, author, reading-time]
-    sort: "date desc"
-    categories: unnumbered
-    sort-ui: true
-    filter-ui: true
-    page-size: 3    
-    
-page-layout: full
+    categories: false
+    page-size: 6
+page-layout: article
 title-block-banner: false
-image: share.png
-image-alt: "Logo do ContabiliDados"
-toc: false
+image: pacotes/figs/explorador.webp
+image-alt: "Explorador de Indicadores Contábeis e Financeiros do pacote contabilidados"
+comments: false
+toc: true
+toc-title: "Nesta página"
 ---
 
-Funções utilizadas em nosso dia-a-dia....
+::: {.pk-pagina}
 
-## Utilitários
+```{=html}
+<style>#title-block-header .description { display: none; }</style>
+<p class="pk-selos">
+  <a href="https://CRAN.R-project.org/package=contabilidados"><img src="https://www.r-pkg.org/badges/version/contabilidados" alt="Versão no CRAN" height="20"></a>
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3-blue" alt="Licença GPL-3" height="20"></a>
+</p>
+```
 
-::: {#utils}
+O **contabilidados** é o pacote R do grupo, publicado no [CRAN](https://CRAN.R-project.org/package=contabilidados). A partir de uma única base com as contas das demonstrações contábeis, ele calcula indicadores de liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro e geração de valor. Cada indicador vem acompanhado da análise horizontal e vertical das contas usadas no cálculo e de um gráfico da evolução no período. Os indicadores seguem a literatura de análise das demonstrações contábeis, incluindo Penman (2013), *Financial Statement Analysis and Security Valuation*.
+
+O pacote substitui o antigo `cntdd`, que era instalado pelo GitHub.
+
+::: {.pk-numeros}
+::: {.pk-num}
+**40**
+
+funções de indicadores e análises
+:::
+::: {.pk-num}
+**AH e AV**
+
+análise horizontal e vertical das contas de cada indicador
+:::
+::: {.pk-num}
+**Explorador**
+
+aplicativo Shiny para calcular sem programar
+:::
+::: {.pk-num}
+**Ajuste pela inflação**
+
+valores corrigidos por um índice de preços
+:::
 :::
 
-## Estatísticos
+## Instalação
 
-::: {#stats}
+O pacote precisa do R 4.1.0 ou mais recente.
+
+``` r
+install.packages("contabilidados")
+library(contabilidados)
+```
+
+## Primeiros passos
+
+O pacote traz a base `dt_exemplo`, com seis anos (2020 a 2025) de balanço, DRE, fluxo de caixa e IPCA de uma empresa fictícia. Cada linha corresponde a um período, e cada coluna, a uma conta. As funções de indicador recebem essa base e devolvem um objeto com o indicador, a análise horizontal (AH), a análise vertical (AV) e o gráfico.
+
+``` r
+lc <- ind_liquidezCorrente(dt_exemplo, numDecimal = 2)
+summary(lc)
+```
+
+``` default
+Vetor do indicador - 'indicador':
+   ano Liquidez Corrente
+1 2020          3.499129
+2 2021          2.396799
+3 2022          3.290501
+4 2023          2.110507
+5 2024          1.716960
+6 2025          1.084125
+
+Análise Horizontal - 'ah':
+   ano AH.ativoCirc AH.passivoCirc
+2 2021       0.2110         0.7679
+3 2022      -0.0155        -0.2829
+4 2023       0.1647         0.8159
+5 2024       0.5957         0.9615
+6 2025       0.0523         0.6666
+
+Análise Vertical - 'av':
+   ano AV.ativoCirc_ativoTotal AV.passivoCirc_ativoTotal
+1 2020               0.7785163                 0.2224886
+2 2021               0.8145897                 0.3398657
+...
+```
+
+O mesmo objeto responde a outras funções:
+
+| Chamada | O que devolve |
+|---|---|
+| `summary(lc, tipo = "indicador")` | Só o indicador; `tipo` também aceita `"ah"`, `"av"`, `"base"` e `"completo"` |
+| `summary(lc, tipo = "indicador", formato = "vetor")` | O indicador como vetor nomeado pelos períodos |
+| `summary(lc, tipo = "ah", showPerc = TRUE)` | AH (ou AV) formatada em percentual |
+| `plot(lc)` | Gráfico da evolução do indicador |
+| `cntdd_contas(lc)` | As contas usadas no cálculo, período a período |
+| `cntdd_dados(lc)` | A base original com o indicador, a AH e a AV como novas colunas |
+| `cntdd_args(ind_roe)` | Tabela com os argumentos da função e seus valores padrão |
+
+Indicadores em percentual usam `isPerc = TRUE`. O gráfico abaixo é o resultado de `plot(ind_roe(dt_exemplo, isPerc = TRUE, numDecimal = 1))`.
+
+![Gráfico de evolução do ROE gerado pelo pacote com a base de exemplo](pacotes/figs/roe.webp){.pk-figura fig-alt="Gráfico de linha com o ROE da empresa de exemplo de 2020 a 2025, variando entre 3,6% e 23,2%."}
+
+## Usando seus próprios dados
+
+Não é preciso renomear as colunas da sua planilha. Cada função tem um argumento para cada conta que usa, com o nome padrão de `dt_exemplo`. Basta informar o nome da coluna correspondente na sua base:
+
+``` r
+minha_base <- readxl::read_excel("balancos.xlsx")
+
+ind_liquidezCorrente(
+  minha_base,
+  periodo     = "exercicio",
+  ativoCirc   = "AC",
+  passivoCirc = "PC",
+  bases_av    = list(AT = c("AC", "PC"))
+)
+```
+
+Para começar do zero, `cntdd_exporta_dt_exemplo("minha_base.xlsx")` gera uma planilha no formato de `dt_exemplo`. Basta preencher com os dados da empresa e ler a planilha de volta no R. Os argumentos `titulo`, `subtitulo`, `rodape`, `cor_linha` e `numDecimal` personalizam o gráfico.
+
+## Explorador de indicadores
+
+`cntdd_explorador()` abre um aplicativo no navegador para calcular qualquer indicador sem escrever código. O aplicativo:
+
+- trabalha com a base de exemplo ou com uma planilha CSV ou Excel enviada pelo usuário;
+- permite escolher o indicador, mapear as colunas e ajustar os argumentos;
+- mostra o gráfico e as tabelas do indicador, da AH, da AV e da base original.
+
+``` r
+cntdd_explorador()
+```
+
+![Explorador de Indicadores Contábeis e Financeiros com a Liquidez Corrente calculada para a base de exemplo](pacotes/figs/explorador.webp){.pk-figura fig-alt="Tela do aplicativo com o menu lateral de escolha da base e do indicador, o gráfico da Liquidez Corrente de 2020 a 2025 e a tabela com os valores."}
+
+## Funções disponíveis
+
+As funções de indicador começam com `ind_`. A documentação de cada uma, com a fórmula, abre com `?nome_da_funcao` no R.
+
+::: {.pk-grupos}
+
+::: {.pk-grupo}
+### <i class="bi bi-droplet" aria-hidden="true"></i> Liquidez
+
+`ind_liquidezCorrente` · `ind_liquidezSeca` · `ind_liquidezImediata` · `ind_liquidezGeral`
 :::
 
-## Indicadores
+::: {.pk-grupo}
+### <i class="bi bi-bank" aria-hidden="true"></i> Estrutura de capital e endividamento
 
-::: {#indices}
+`ind_participCapitalTerceiros` · `ind_composicaoEndividamento` · `ind_nivelEndividamento` · `ind_imobilizacaoPL` · `ind_endivFinancAtivoTotal` · `ind_passivoOneroso` · `ind_dividaEbitda` · `ind_coberturaJuros`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Prazos, giros e ciclos
+
+`ind_giroAtivo` · `ind_pmre` · `ind_pmrv` · `ind_pmpc` · `ind_cicloOperacional` · `ind_cicloFinanceiro` · `ind_analiseCiclo`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Rentabilidade
+
+`ind_roa` · `ind_roe` · `ind_roic` · `ind_ros` · `ind_analiseDupont` · `ind_analisaDRE`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-cash-stack" aria-hidden="true"></i> Capital de giro (modelo dinâmico)
+
+`ind_ativoCiclico` · `ind_passivoCiclico` · `ind_ativoFinanceiro` · `ind_passivoFinanceiro` · `ind_capitalCircLiquido` · `ind_necessidadeCapitalGiro` · `ind_saldoTesouraria` · `ind_analiseEfeitoTesoura`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-trophy" aria-hidden="true"></i> Geração de valor e custo de capital
+
+`ind_col` · `ind_capitalInvestido` · `ind_nopat` · `ind_wacc` · `ind_custoCapital` · `ind_eva` · `ind_evaPerc`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-tools" aria-hidden="true"></i> Utilitários
+
+`cntdd_analiseContas` · `cntdd_contas` · `cntdd_dados` · `cntdd_args` · `cntdd_explorador` · `cntdd_exporta_dt_exemplo` · `cntdd_consultaCNPJ`
+:::
+
+::: {.pk-grupo}
+### <i class="bi bi-database" aria-hidden="true"></i> Bases incluídas
+
+`dt_exemplo` (base contábil de exemplo) · `dt_meses` (meses do ano) · `dt_ufRegiao` (unidades federativas e regiões)
+:::
+
+:::
+
+Quatro funções combinam vários indicadores em uma mesma análise e devolvem os dados e gráficos próprios, em vez do objeto com AH e AV:
+
+- `ind_analiseDupont`: decompõe o ROE em margem líquida (ROS), giro do ativo e grau de alavancagem financeira.
+- `ind_analisaDRE`: mostra a formação do lucro, da receita aos lucros retidos.
+- `ind_analiseCiclo`: reúne prazos médios e ciclos operacional e financeiro.
+- `ind_analiseEfeitoTesoura`: compara a evolução do capital circulante líquido e da necessidade de capital de giro; saldo de tesouraria negativo indica efeito tesoura.
+
+## Outras análises
+
+**Análise horizontal, vertical e ajuste pela inflação.** `cntdd_analiseContas()` calcula a AH e a AV de quaisquer colunas da base. O `summary()` desse objeto também corrige valores por um índice de preços, como o IPCA de `dt_exemplo`:
+
+``` r
+ac <- cntdd_analiseContas(dt_exemplo)
+summary(ac, tipo = "ah", showPerc = TRUE)
+summary(ac, ajustarInflacao = TRUE, colunaIndice = "ipca",
+        contasInflacao = c("caixaEquiv", "forneced"))
+```
+
+**Consulta de CNPJ.** `cntdd_consultaCNPJ()` busca dados cadastrais, CNAEs secundários e o quadro societário de uma lista de CNPJs na API pública [Minha Receita](https://minhareceita.org):
+
+``` r
+cntdd_consultaCNPJ(c("24529265000140"))
+```
+
+## Autores e como citar
+
+O pacote é mantido por [Kléber Formiga Miranda](curriculum/profs/kleber.qmd), com contribuições de [Alexsandro Prado](curriculum/profs/alexsandro.qmd) (função `cntdd_consultaCNPJ`, revisão e ideias) e [Yuri Gomes Paiva Azevedo](curriculum/profs/yuri.qmd) (revisão e ideias). A licença é GPL-3.
+
+::: {.pk-cita}
+MIRANDA, Kléber Formiga; PRADO, Alexsandro Gonçalves da Silva; AZEVEDO, Yuri Gomes Paiva. **contabilidados**: accounting and financial data analysis. Versão 0.1.4. [*S. l.*]: CRAN, 2026. Pacote R. Disponível em: <https://CRAN.R-project.org/package=contabilidados>.
+:::
+
+No R, `citation("contabilidados")` mostra a referência da versão instalada, também em BibTeX.
+
+## Links
+
+- [Página do pacote no CRAN](https://CRAN.R-project.org/package=contabilidados)
+- [Manual de referência (PDF)](https://cran.r-project.org/web/packages/contabilidados/contabilidados.pdf)
+- [Painel de indicadores das companhias abertas](https://contabilidados.com.br/cntdd_indicadores/), que aplica indicadores semelhantes aos dados da CVM
+
+## Tutoriais da versão anterior
+
+Os tutoriais abaixo foram escritos para o `cntdd`, versão anterior do pacote instalada pelo GitHub. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por `ind_liquidezSeca()`.
+
+::: {#tutoriais}
+:::
+
 :::

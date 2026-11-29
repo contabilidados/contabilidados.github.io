@@ -25,8 +25,8 @@ mês](https://img.shields.io/github/commit-activity/m/contabilidados/contabilida
 **Tecnologia:** [![Feito com
 Quarto](https://img.shields.io/badge/feito%20com-Quarto-75AADB?logo=quarto&logoColor=white)](https://quarto.org/)
 [![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
-[![Pacote
-cntdd](https://img.shields.io/github/r-package/v/contabilidados/cntdd?label=cntdd&logo=r)](https://github.com/contabilidados/cntdd)
+[![CRAN
+contabilidados](https://www.r-pkg.org/badges/version/contabilidados)](https://CRAN.R-project.org/package=contabilidados)
 [![GitHub
 Pages](https://img.shields.io/badge/hospedagem-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://pages.github.com/)
 [![giscus](https://img.shields.io/badge/coment%C3%A1rios-giscus-6f42c1?logo=github)](https://giscus.app/)
@@ -46,10 +46,10 @@ repositório](https://img.shields.io/github/repo-size/contabilidados/contabilida
 <!-- badges: end -->
 
 O projeto reúne textos de divulgação científica, eventos, o pacote R
-[`cntdd`](https://github.com/contabilidados/cntdd) e ferramentas de
-apoio ao ensino e à pesquisa, como o **Links DFs CVM**, repositório de
-links para os documentos das companhias abertas (DFP, ITR, FRE, FCA e
-Informe de Governança).
+[`contabilidados`](https://CRAN.R-project.org/package=contabilidados),
+disponível no CRAN, e ferramentas de apoio ao ensino e à pesquisa, como
+o **Links DFs CVM**, repositório de links para os documentos das
+companhias abertas (DFP, ITR, FRE, FCA e Informe de Governança).
 
 ------------------------------------------------------------------------
 
@@ -57,10 +57,10 @@ Informe de Governança).
 
 | Seção | Fonte | Conteúdo |
 |----|----|----|
-| Home | `index.qmd` | Abertura, posts recentes, áreas temáticas, eventos e pacote `cntdd` |
+| Home | `index.qmd` | Abertura, posts recentes, áreas temáticas, eventos e pacote `contabilidados` |
 | Posts | `posts.qmd` e `posts/` | Textos organizados em Contabilidade, Finanças e Análise de Dados, com abas e busca |
 | Eventos | `meetings.qmd` e `eventos/` | Palestras, minicursos e participações em congressos |
-| cntdd | `cntdd.qmd` e `pacotes/` | Documentação e exemplos do pacote `cntdd` |
+| Pacote R | `cntdd.qmd` e `pacotes/` | Documentação do pacote `contabilidados` e tutoriais da versão anterior (`cntdd`) |
 | Dashboard | menu do `_quarto.yml` | Links DFs CVM (`cntdd_linksDFS/`), Indicadores e Mercado de Trabalho |
 | Sobre | `membros.qmd` e `curriculum/` | Apresentação do grupo e perfis de professores e alunos |
 
@@ -75,7 +75,7 @@ Informe de Governança).
 | `assets/leitura.js` | Modo leitura dos posts: tamanho da letra, fundo sépia, espaçamento, foco e barra de progresso |
 | `posts/<área>/<nome>/` | Um post por pasta; áreas: `contabil`, `finance` e `dados` |
 | `eventos/<nome>/` | Um evento por pasta |
-| `pacotes/` | Páginas do pacote `cntdd` |
+| `pacotes/` | Tutoriais da versão anterior do pacote (`cntdd`) e imagens da página do pacote |
 | `curriculum/profs/` e `curriculum/alunos/` | Perfis dos membros, com fotos em `figs/` |
 | `cntdd_linksDFS/` | App estático Links DFs CVM (HTML, JavaScript e dados em JSON) |
 | `share.png` | Imagem exibida ao compartilhar o site em redes sociais e no WhatsApp |

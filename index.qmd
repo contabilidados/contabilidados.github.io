@@ -31,10 +31,6 @@ listing:
     template: _templates/home-eventos.ejs
     sort: "date_publish desc"
     feed: true
-  - id: pacotes
-    contents: pacotes/**/*.qmd
-    template: _templates/home-pacotes.ejs
-    sort: "date desc"
 page-layout: full
 title-block-banner: false
 image: share.png
@@ -42,7 +38,7 @@ image-alt: "Logo do ContabiliDados"
 comments: false
 toc: false
 pagetitle: "contabiliDados"
-description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de Ciências Contábeis da UFERSA: posts, eventos e o pacote cntdd."
+description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de Ciências Contábeis da UFERSA: posts, eventos e o pacote R contabilidados."
 ---
 
 ::: {.nv-main}
@@ -53,10 +49,10 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
     <div class="nv-hero-txt">
       <span class="nv-kicker">Grupo de pesquisa · Ciências Contábeis · UFERSA</span>
       <h1>Contabilidade, finanças e <em>dados</em> para decisões melhores</h1>
-      <p>Textos, eventos e o pacote <code>cntdd</code> para transformar dados contábeis e financeiros em informação útil.</p>
+      <p>Textos, eventos e o pacote R <code>contabilidados</code> para transformar dados contábeis e financeiros em informação útil.</p>
       <div class="nv-botoes">
         <a class="nv-btn nv-btn-prim" href="posts.html">Explorar os posts</a>
-        <a class="nv-btn nv-btn-sec" href="cntdd.html">Conhecer o cntdd</a>
+        <a class="nv-btn nv-btn-sec" href="cntdd.html">Conhecer o pacote</a>
       </div>
     </div>
     <div class="nv-numeros">
@@ -110,12 +106,26 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
 
 ::: {.nv-secao}
 ::: {.nv-cab}
-## Pacote cntdd {.unlisted .unnumbered}
+## Pacote contabilidados {.unlisted .unnumbered}
 [Documentação <i class="bi bi-arrow-right"></i>](cntdd.qmd)
 :::
 
-::: {#pacotes}
-:::
+```{=html}
+<div class="nv-pk-box">
+  <div>
+    <p>Uma base, várias análises: o pacote R do grupo, disponível no CRAN, calcula 40 indicadores e análises contábeis e financeiras com análise horizontal, vertical e gráfico de evolução.</p>
+    <pre class="sourceCode r"><code>install.packages("contabilidados")</code></pre>
+    <a class="nv-btn nv-btn-prim" href="cntdd.html">Ver funções e exemplos</a>
+  </div>
+  <ul>
+    <li>Liquidez, endividamento, prazos e ciclos</li>
+    <li>ROA, ROE, ROIC, Dupont e DRE</li>
+    <li>Capital de giro e efeito tesoura</li>
+    <li>NOPAT, WACC e EVA</li>
+    <li>Explorador interativo em Shiny</li>
+  </ul>
+</div>
+```
 :::
 
 :::

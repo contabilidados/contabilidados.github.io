@@ -1166,3 +1166,30 @@ footer.footer .nav-footer .rodape-nota a.licenca-cc .cc-txt { text-decoration: u
 .nv-part-edital { background: rgba(128,128,128,.08); border-left: 4px solid #8a8a8a; border-radius: 8px; padding: .9rem 1.1rem; }
 .nv-part-edital p { margin: 0; }
 @media (max-width: 767.98px) { .nv-part-grade { grid-template-columns: 1fr; } }
+
+/* Página do pacote contabilidados */
+.pk-pagina p, .pk-pagina li { text-align: left !important; hyphens: manual !important; }
+.pk-selos { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.25rem; }
+.pk-selos img { height: 20px; width: auto; }
+.pk-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.25rem 0 1.75rem; }
+.pk-num { border: 1px solid rgba(128,128,128,.25); border-top: 4px solid #f58634; border-radius: 10px; padding: .8rem .9rem; }
+.pk-num p { margin: 0; font-size: .85rem !important; line-height: 1.35; }
+.pk-num p:first-child { font-family: "Montserrat CD Titulo", Montserrat, sans-serif; font-size: 1.15rem !important; margin-bottom: .25rem; }
+.pk-grupos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; margin: 1rem 0 1.5rem; }
+.pk-grupo { border: 1px solid rgba(128,128,128,.25); border-radius: 10px; padding: .9rem 1rem; }
+.pk-grupo h3 { font-size: 1rem !important; margin: 0 0 .5rem !important; display: flex; gap: .45rem; align-items: center; }
+.pk-grupo h3 .bi { color: #f58634; }
+.pk-grupo p { margin: 0; font-size: .88rem !important; line-height: 1.9; }
+.pk-grupo code { white-space: nowrap; }
+.pk-figura, .pk-pagina img.pk-figura { border: 1px solid rgba(128,128,128,.25); border-radius: 8px; max-width: 100%; height: auto; }
+.pk-cita { background: rgba(128,128,128,.08); border-left: 4px solid #f58634; border-radius: 8px; padding: .9rem 1.1rem; margin: 1rem 0; }
+.pk-cita p { margin: 0; font-size: .92rem !important; overflow-wrap: anywhere; }
+.nv-pk-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: center; border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.nv-pk-box p { margin: 0 0 .6rem; text-align: left !important; }
+.nv-pk-box pre { margin: 0 0 .75rem; }
+.nv-pk-box ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+.nv-pk-box .nv-btn { display: inline-block; }
+@media (max-width: 767.98px) { .pk-numeros, .pk-grupos, .nv-pk-box { grid-template-columns: 1fr 1fr; } .pk-grupos, .nv-pk-box { grid-template-columns: 1fr; } }
+.pk-aviso { background: rgba(245,134,52,.1); border-left: 4px solid #f58634; border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1.25rem; }
+.pk-aviso p { margin: 0; text-align: left !important; hyphens: manual !important; }
+.nv-pk-box pre{background:rgba(128,128,128,.1);padding:.55rem .8rem;border-radius:6px;overflow-x:auto}

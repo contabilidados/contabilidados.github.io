@@ -14,6 +14,10 @@ editor_options:
   chunk_output_type: console
 ---
 
+::: {.pk-aviso}
+Este tutorial usa o `cntdd`, versão anterior do pacote, instalada pelo GitHub. A versão atual se chama **contabilidados** e está no CRAN: `install.packages("contabilidados")`. Veja as funções na [página do pacote](/cntdd.html).
+:::
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, include = TRUE, message = FALSE, warning = FALSE, comment = NA, fig.align = "center", out.width = "100%")
 ```
