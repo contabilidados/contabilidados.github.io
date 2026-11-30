@@ -3,8 +3,16 @@ title: "Pacote contabilidados"
 subtitle: "Uma base, várias análises: indicadores contábeis e financeiros em R"
 description: "Pacote R do ContabiliDados, disponível no CRAN: 40 funções de indicadores e análises (liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro, EVA e WACC), análise horizontal e vertical e um explorador interativo."
 listing:
+  - id: tutoriais-novos
+    contents: pacotes/tutoriais/*/*.qmd
+    type: default
+    fields: [image, date, title, subtitle, author]
+    sort: "date desc"
+    categories: false
   - id: tutoriais
-    contents: pacotes/*/*/*.qmd
+    contents:
+      - pacotes/indices/*/*.qmd
+      - pacotes/utils/*/*.qmd
     type: default
     fields: [image, date, title, subtitle, categories]
     sort: "date desc"
@@ -236,6 +244,11 @@ MIRANDA, Kléber Formiga; PRADO, Alexsandro Gonçalves da Silva; AZEVEDO, Yuri G
 :::
 
 No R, `citation("contabilidados")` mostra a referência da versão instalada, também em BibTeX.
+
+## Tutoriais
+
+::: {#tutoriais-novos}
+:::
 
 ## Links
 

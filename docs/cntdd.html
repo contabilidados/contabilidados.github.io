@@ -119,6 +119,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-tutoriais-novos .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle','listing-author',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-tutoriais-novos'] = new List('listing-tutoriais-novos', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
     const listingTargetEl = window.document.querySelector('#listing-tutoriais .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
@@ -673,6 +701,39 @@ window.Quarto = {
 </div>
 <p>No R, <code>citation("contabilidados")</code> mostra a referência da versão instalada, também em BibTeX.</p>
 </section>
+<section id="tutoriais" class="level2">
+<h2 class="anchored" data-anchor-id="tutoriais">Tutoriais</h2>
+<div id="listing-tutoriais-novos" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="Y29udGFiaWxpZGFkb3MlMkNEUkUlMkNSZW50YWJpbGlkYWRl" data-listing-date-sort="1796007600000" data-listing-file-modified-sort="1796031465502" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="955">
+<div class="thumbnail"><a href="./pacotes/tutoriais/analisaDRE/analisaDRE.html" class="no-external">
+
+<img loading="lazy" src="./pacotes/tutoriais/analisaDRE/analisaDRE.png" class="thumbnail-image" alt="Gráfico em barras com as etapas do lucro na DRE, da receita aos lucros retidos">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./pacotes/tutoriais/analisaDRE/analisaDRE.html" class="no-external">Etapas do lucro na DRE com o pacote contabilidados</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./pacotes/tutoriais/analisaDRE/analisaDRE.html" class="no-external">Análise gráfica com a função ind_analisaDRE()</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./pacotes/tutoriais/analisaDRE/analisaDRE.html" class="no-external">
+<div class="listing-date">
+30 de nov. de 2026
+</div>
+<div class="listing-author">
+Kléber Formiga Miranda
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">Nenhum item correspondente</div>
+</div>
+</section>
 <section id="links" class="level2">
 <h2 class="anchored" data-anchor-id="links">Links</h2>
 <ul>
@@ -686,34 +747,7 @@ window.Quarto = {
 <p>Os tutoriais abaixo foram escritos para o <code>cntdd</code>, versão anterior do pacote instalada pelo GitHub. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por <code>ind_liquidezSeca()</code>.</p>
 <div id="listing-tutoriais" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="Y250ZGQ=" data-listing-date-sort="1761620400000" data-listing-file-modified-sort="1795992702000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1164">
-<div class="thumbnail"><a href="./pacotes/stats/utl_tableStat/utl_tableStat.html" class="no-external">
-
-<img loading="lazy" src="./pacotes/stats/utl_tableStat/utl_tableStat.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./pacotes/stats/utl_tableStat/utl_tableStat.html" class="no-external">Função utl_tableStat do pacote CNTDD</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./pacotes/stats/utl_tableStat/utl_tableStat.html" class="no-external">Post</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y250ZGQ='); return false;">cntdd</div>
-
-</div>
-</div>
-<div class="metadata">
-<a href="./pacotes/stats/utl_tableStat/utl_tableStat.html" class="no-external">
-<div class="listing-date">
-28 de out. de 2025
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="Y250ZGQ=" data-listing-date-sort="1761620400000" data-listing-file-modified-sort="1794968544000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="373">
+<div class="quarto-post image-right" data-index="0" data-categories="Y250ZGQ=" data-listing-date-sort="1761620400000" data-listing-file-modified-sort="1794968544000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="373">
 <div class="thumbnail"><a href="./pacotes/utils/cntddupdater/cntddupdater.html" class="no-external">
 
 <img loading="lazy" src="./pacotes/utils/cntddupdater/cntddupdater.png" class="thumbnail-image">
@@ -740,7 +774,7 @@ window.Quarto = {
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="Q29udGFiaWxpZGFkZSUyQ0FuYWx5dGljcyUyQ1I=" data-listing-date-sort="1709262000000" data-listing-file-modified-sort="1795992702000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="399">
+<div class="quarto-post image-right" data-index="1" data-categories="Q29udGFiaWxpZGFkZSUyQ0FuYWx5dGljcyUyQ1I=" data-listing-date-sort="1709262000000" data-listing-file-modified-sort="1795992702000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="399">
 <div class="thumbnail"><a href="./pacotes/utils/instalacntdd/instalacntdd.html" class="no-external">
 
 <img loading="lazy" src="./pacotes/utils/instalacntdd/instalacntdd_destaque.png" class="thumbnail-image">
@@ -771,7 +805,7 @@ window.Quarto = {
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="Y250ZGQlMkNQYWNvdGVz" data-listing-date-sort="1583118000000" data-listing-file-modified-sort="1795992702000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1683">
+<div class="quarto-post image-right" data-index="2" data-categories="Y250ZGQlMkNQYWNvdGVz" data-listing-date-sort="1583118000000" data-listing-file-modified-sort="1796031465506" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1683">
 <div class="thumbnail"><a href="./pacotes/indices/liquidezSeca/liqSeca.html" class="no-external">
 
 <img loading="lazy" src="./pacotes/indices/liquidezSeca/figs/contasReceber.jpg" class="thumbnail-image">

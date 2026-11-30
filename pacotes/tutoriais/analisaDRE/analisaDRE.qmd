@@ -1,0 +1,121 @@
+---
+title: "Etapas do lucro na DRE com o pacote contabilidados"
+subtitle: "Análise gráfica com a função ind_analisaDRE()"
+description: "Como usar a função ind_analisaDRE() do pacote contabilidados para ver, em um único gráfico, como a receita se transforma em lucro bruto, EBITDA, EBIT, NOPAT, lucro líquido e lucros retidos."
+author: "Kléber Formiga Miranda"
+categories:
+  - contabilidados
+  - DRE
+  - Rentabilidade
+date: 2026-11-30
+toc: true
+image: "analisaDRE.png"
+image-alt: "Gráfico em barras com as etapas do lucro na DRE, da receita aos lucros retidos"
+aliases:
+  - /pacotes/stats/utl_tableStat/utl_tableStat.html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = NA,
+                      fig.align = "center", out.width = "100%", fig.width = 8, fig.height = 4.5,
+                      dpi = 150)
+library(contabilidados)
+num <- function(x, d = 0) format(round(x, d), big.mark = ".", decimal.mark = ",", nsmall = d)
+pct <- function(x, d = 1) paste0(format(round(100 * x, d), decimal.mark = ",", nsmall = d), "%")
+d25 <- ind_analisaDRE(dt_exemplo, periodoAnalise = 2025, verDados = TRUE)
+d24 <- ind_analisaDRE(dt_exemplo, periodoAnalise = 2024, verDados = TRUE)
+v <- function(d, conta) d$valor[d$contas == conta]
+```
+
+A Demonstração do Resultado do Exercício (DRE) mostra como a receita de uma empresa se transforma em lucro. Entre a primeira e a última linha estão os custos, as despesas operacionais, a depreciação, os juros, os tributos sobre o lucro e a distribuição de dividendos. Em uma tabela, essas etapas aparecem como uma lista de números. Em um gráfico, fica claro quanto cada uma consome da receita.
+
+A função `ind_analisaDRE()` do pacote [contabilidados](/cntdd.html) faz esse gráfico com uma linha de código. Ela ajuda a compreender conceitos como lucro bruto, EBITDA, EBIT, NOPAT, lucro antes dos impostos, lucro líquido e lucros retidos, e por isso funciona bem tanto em sala de aula quanto em uma primeira leitura das demonstrações de uma empresa.
+
+## Instalação
+
+O pacote está no CRAN:
+
+```{r, eval=FALSE}
+install.packages("contabilidados")
+library(contabilidados)
+```
+
+## O gráfico em uma linha
+
+O pacote traz a base `dt_exemplo`, com seis anos de demonstrações de uma empresa fictícia. Por padrão, a função analisa o ano de 2025:
+
+```{r}
+ind_analisaDRE(dt_exemplo)
+```
+
+## Como ler o gráfico
+
+Cada barra é uma etapa do lucro. A parte escura no topo da barra é o que foi deduzido da etapa anterior, e a parte clara é o que sobrou.
+
+| Barra | Cálculo |
+|---|---|
+| Receita | Receita do período |
+| Lucro bruto | Receita − custo das mercadorias vendidas |
+| EBITDA | Lucro bruto − despesas operacionais sem depreciação |
+| EBIT | EBITDA − depreciação |
+| NOPAT | EBIT × (1 − alíquota de IR/CSLL), com alíquota padrão de 34% |
+| Lucro antes dos impostos | EBIT − despesas financeiras (juros) |
+| Lucro líquido | Lucro antes dos impostos − IR/CSLL efetivamente registrados |
+| Lucros retidos | Lucro líquido − dividendos |
+
+As barras em vermelho e bege indicam as etapas que não dependem só das operações. O NOPAT é um cálculo paralelo: aplica a alíquota de IR/CSLL sobre o EBIT para estimar o lucro operacional após os tributos, como se a empresa não tivesse dívidas. Por isso ele não entra na sequência que leva ao lucro líquido. Os dividendos mostram quanto do lucro saiu da empresa e quanto ficou retido.
+
+Na empresa de exemplo, o custo consome `r pct(v(d25, "custo") / v(d25, "receita"))` da receita de 2025, e as despesas operacionais sem depreciação, outros `r pct(v(d25, "despSemDep") / v(d25, "receita"))`. Assim, o EBITDA representa `r pct(v(d25, "ebitda") / v(d25, "receita"))` da receita. O lucro líquido chega a R$ `r num(v(d25, "lucroliquido"))`, uma margem de `r pct(v(d25, "lucroliquido") / v(d25, "receita"))`, e os dividendos levam `r pct(v(d25, "dividendos") / v(d25, "lucroliquido"))` desse lucro.
+
+## Os números por trás do gráfico
+
+Com `verDados = TRUE`, a função devolve uma tabela com os valores de cada etapa, útil para conferir o gráfico ou levar os números para outra análise:
+
+```{r}
+ind_analisaDRE(dt_exemplo, verDados = TRUE)
+```
+
+## Comparando anos
+
+O argumento `periodoAnalise` escolhe o ano. Colocar dois anos lado a lado mostra o que mudou na formação do lucro:
+
+```{r}
+ind_analisaDRE(dt_exemplo, periodoAnalise = 2024)
+```
+
+De 2024 para 2025, a receita cresceu `r pct(v(d25, "receita") / v(d24, "receita") - 1)` e o lucro líquido, `r pct(v(d25, "lucroliquido") / v(d24, "lucroliquido") - 1)`. A margem do EBITDA passou de `r pct(v(d24, "ebitda") / v(d24, "receita"))` para `r pct(v(d25, "ebitda") / v(d25, "receita"))`, e a margem líquida, de `r pct(v(d24, "lucroliquido") / v(d24, "receita"))` para `r pct(v(d25, "lucroliquido") / v(d25, "receita"))`.
+
+## Usando seus próprios dados
+
+A função espera uma linha por período e uma coluna por conta. Se as colunas da sua base tiverem outros nomes, basta indicá-los nos argumentos:
+
+```{r, eval=FALSE}
+minha_dre <- readxl::read_excel("dre.xlsx")
+
+ind_analisaDRE(
+  minha_dre,
+  empresa        = "Minha Empresa S.A.",
+  periodo        = "exercicio",
+  periodoAnalise = 2024,
+  receita        = "receita_liquida",
+  cmv            = "custo_vendas",
+  despSemDep     = "despesas_operacionais_sem_depreciacao",
+  depreciacao    = "depreciacao_amortizacao",
+  juros          = "despesas_financeiras",
+  ircsll         = "ir_csll",
+  dividendos     = "dividendos"
+)
+```
+
+Outros argumentos ajustam o gráfico:
+
+- `aliquotaIR`: alíquota usada no NOPAT (padrão 0,34);
+- `empresa`: nome que aparece no subtítulo;
+- `colorBar1` a `colorBar4`: cores das barras;
+- `fontBar` e `ajustLabel`: tamanho e posição dos rótulos.
+
+## Conferindo com a DRE publicada
+
+A função reconstrói a DRE apenas com as contas informadas: receita, custo, despesas operacionais sem depreciação, depreciação, juros, IR/CSLL e dividendos. Outras linhas da DRE real, como receitas financeiras, outras receitas e despesas operacionais, resultado de equivalência patrimonial e operações descontinuadas, ficam de fora. Por isso, ao usar dados de uma empresa, vale comparar o lucro líquido da tabela de `verDados = TRUE` com o lucro líquido publicado. Se houver diferença relevante, ela indica quais linhas estão faltando na análise.
+
+As demais funções do pacote, como ROS, ROE, ROA, análise Dupont e ciclos operacional e financeiro, estão na [página do pacote](/cntdd.html).
