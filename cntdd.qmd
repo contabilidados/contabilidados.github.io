@@ -33,6 +33,8 @@ toc-title: "Nesta página"
 <style>#title-block-header .description { display: none; }</style>
 <p class="pk-selos">
   <a href="https://CRAN.R-project.org/package=contabilidados"><img src="https://www.r-pkg.org/badges/version/contabilidados" alt="Versão no CRAN" height="20"></a>
+  <a href="https://CRAN.R-project.org/package=contabilidados" title="Total de downloads no CRAN (fonte: cranlogs)"><img src="https://cranlogs.r-pkg.org/badges/grand-total/contabilidados" alt="Total de downloads no CRAN" height="20"></a>
+  <a href="https://CRAN.R-project.org/package=contabilidados" title="Downloads no último mês (fonte: cranlogs)"><img src="https://cranlogs.r-pkg.org/badges/last-month/contabilidados" alt="Downloads no último mês" height="20"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3-blue" alt="Licença GPL-3" height="20"></a>
 </p>
 ```
