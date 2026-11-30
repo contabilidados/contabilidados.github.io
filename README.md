@@ -40,7 +40,7 @@ repositório](https://img.shields.io/github/repo-size/contabilidados/contabilida
 [![Licença CC BY-SA
 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--SA%204.0-lightgrey?logo=creativecommons)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
 [![Instagram](https://img.shields.io/badge/Instagram-%40contabilidados-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/contabilidados)
-[![YouTube](https://img.shields.io/badge/YouTube-canal-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=Bckx1xIqGto&list=PL2Kz0fa0V_r3ghh1iHWl31CYr5bVc0Jfo)
+[![YouTube](https://img.shields.io/badge/YouTube-canal-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@contabilidados)
 [![Estrelas](https://img.shields.io/github/stars/contabilidados/contabilidados.github.io?style=social)](https://github.com/contabilidados/contabilidados.github.io/stargazers)
 
 <!-- badges: end -->
@@ -189,5 +189,5 @@ License](assets/fontes/OFL-Montserrat.txt).
 
 **Contato:** <contabilidados@ufersa.edu.br> ·
 [Instagram](https://www.instagram.com/contabilidados) ·
-[YouTube](https://www.youtube.com/watch?v=Bckx1xIqGto&list=PL2Kz0fa0V_r3ghh1iHWl31CYr5bVc0Jfo)
+[YouTube](https://www.youtube.com/@contabilidados)
 · [Grupo no CNPq](https://dgp.cnpq.br/dgp/espelhogrupo/480677)
