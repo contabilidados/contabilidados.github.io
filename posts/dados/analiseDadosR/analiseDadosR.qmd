@@ -1,0 +1,47 @@
+---
+title: "Análise de dados com R: curso em vídeo"
+subtitle: "Partes I e II disponíveis no canal do ContabiliDados no YouTube"
+description: "As duas partes do curso Análise de dados com R, ministrado por Kléber Formiga Miranda, com os primeiros passos na linguagem R aplicada à contabilidade e às finanças."
+author:
+  - name: "Kléber Formiga Miranda"
+  - name: "Alexsandro Prado"
+  - name: "Lucas Lúcio Godeiro"
+categories:
+  - R
+  - Análise de Dados
+  - Vídeos
+date: 2026-11-30
+toc: true
+image: "analiseDadosR.jpg"
+image-alt: "Tela do curso Análise de dados com R com o material Curso Básico de R do projeto contabiliDados"
+---
+
+O curso **Análise de dados com R** está disponível, em duas partes, no [canal do ContabiliDados no YouTube](https://www.youtube.com/@contabilidados). As aulas foram ministradas on-line pelo professor [Kléber Formiga Miranda](/curriculum/profs/kleber.qmd) e organizadas por ele, por [Alexsandro Prado](/curriculum/profs/alexsandro.qmd) e por [Lucas Lúcio Godeiro](/curriculum/profs/lucas.qmd), com a participação do curso de Ciências Contábeis da UFERSA, do grupo GECOMT e da UFER3SA, a Liga de Mercado Financeiro da UFERSA.
+
+O R é uma linguagem gratuita e de código aberto voltada à análise de dados e à estatística. Na contabilidade e nas finanças, ele permite organizar bases de demonstrações contábeis, calcular indicadores, testar hipóteses e produzir gráficos e relatórios de forma reprodutível: o mesmo código pode ser reaplicado a novos dados, sem retrabalho manual. O curso parte do básico e é indicado para estudantes e profissionais que ainda não programam.
+
+## Parte I
+
+A primeira aula abre o curso, com a apresentação dos organizadores e da proposta, e inicia o contato com o R.
+
+{{< video https://www.youtube.com/embed/xAQp4HhEhZo title="Análise de dados com R I" >}}
+
+## Parte II
+
+A segunda aula avança no material **Curso Básico de R** do projeto contabiliDados. Entre os conteúdos trabalhados estão:
+
+- a criação de objetos e o uso da função `c()` para reunir valores em vetores;
+- operações com vetores, como soma (`sum()`) e média (`mean()`);
+- os tipos de variáveis, como o fator, usado para dados categóricos.
+
+{{< video https://www.youtube.com/embed/RzeL0RQ-DRc title="Análise de dados com R II" >}}
+
+## Para continuar
+
+Depois dos vídeos, o próximo passo é aplicar o R a dados contábeis. O pacote [contabilidados](/pacotecontabilidados.html), disponível no CRAN, calcula indicadores de liquidez, endividamento, rentabilidade e capital de giro a partir das demonstrações. Para começar:
+
+- [Instalando o pacote contabilidados no R](/pacotes/tutoriais/instalacao/instalacao.qmd);
+- [Índice de Liquidez Seca](/pacotes/tutoriais/liquidezSeca/liquidezSeca.qmd);
+- [Etapas do lucro na DRE com o pacote contabilidados](/pacotes/tutoriais/analisaDRE/analisaDRE.qmd).
+
+Outras gravações e materiais de cursos e eventos do grupo estão na página [Materiais](/materiais.qmd) e no [canal do YouTube](https://www.youtube.com/@contabilidados).

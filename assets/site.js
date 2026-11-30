@@ -58,6 +58,7 @@
     var citar = el("section", "nv-extra nv-citar");
     function montaCitacao(meta) {
       var autores = (meta && meta.a && meta.a.length) ? meta.a : [];
+      autores = autores.reduce(function (acc, n) { return acc.concat(String(n).split(/,\s*|\s+e\s+|\s+and\s+/)); }, []).map(function (s) { return s.trim(); }).filter(Boolean);
       if (!autores.length) {
         var p = document.querySelector(".quarto-title-meta-contents p:not(.date)");
         if (p) autores = p.textContent.split(/,| e /).map(function (s) { return s.trim(); }).filter(Boolean);

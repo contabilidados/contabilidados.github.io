@@ -2,6 +2,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/dados/analiseDadosR/analiseDadosR.html",
       "/posts/contabil/precificacao_reformaTribut/precificacao_reformaTribut.html",
       "/posts/dados/maturidadeAnaliticaRefTribut/maturidadeAnaliticaRefTribut.html",
       "/posts/finance/shortTermism_conceitos/shortTermism_conceitos.html",
@@ -69,6 +70,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/dados/analiseDadosR/analiseDadosR.html",
       "/posts/contabil/precificacao_reformaTribut/precificacao_reformaTribut.html",
       "/posts/dados/maturidadeAnaliticaRefTribut/maturidadeAnaliticaRefTribut.html",
       "/posts/finance/shortTermism_conceitos/shortTermism_conceitos.html",
