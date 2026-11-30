@@ -1193,3 +1193,11 @@ footer.footer .nav-footer .rodape-nota a.licenca-cc .cc-txt { text-decoration: u
 .pk-aviso { background: rgba(245,134,52,.1); border-left: 4px solid #f58634; border-radius: 8px; padding: .75rem 1rem; margin: 0 0 1.25rem; }
 .pk-aviso p { margin: 0; text-align: left !important; hyphens: manual !important; }
 .nv-pk-box pre{background:rgba(128,128,128,.1);padding:.55rem .8rem;border-radius:6px;overflow-x:auto}
+
+/* ===== Celular: evita rolagem lateral (que cortava a lupa do menu) ===== */
+.nv-pk-box > * { min-width: 0; }
+#quarto-document-content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 991.98px) { html, body { overflow-x: clip; } }
+.nv-pk-box pre code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85em}
+.nv-pk-box pre code{font-size:.74em}
+@media (max-width:400px){.nv-pk-box{padding:.9rem .85rem}.nv-pk-box pre{padding:.5rem .6rem}}
