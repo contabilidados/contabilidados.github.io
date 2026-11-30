@@ -62,8 +62,8 @@
     "listing": "/cntdd.html",
     "items": [
       "/pacotes/tutoriais/analisaDRE/analisaDRE.html",
+      "/pacotes/tutoriais/instalacao/instalacao.html",
       "/pacotes/utils/cntddupdater/cntddupdater.html",
-      "/pacotes/utils/instalacntdd/instalacntdd.html",
       "/pacotes/indices/liquidezSeca/liqSeca.html"
     ]
   },
@@ -121,7 +121,7 @@
       "/eventos/treinamentoeconomatica/treinamentoeconomatica.html",
       "/pacotes/tutoriais/analisaDRE/analisaDRE.html",
       "/pacotes/utils/cntddupdater/cntddupdater.html",
-      "/pacotes/utils/instalacntdd/instalacntdd.html",
+      "/pacotes/tutoriais/instalacao/instalacao.html",
       "/pacotes/indices/liquidezSeca/liqSeca.html"
     ]
   },

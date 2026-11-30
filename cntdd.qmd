@@ -41,7 +41,7 @@ toc-title: "Nesta página"
 
 O **contabilidados** é o pacote R do grupo, publicado no [CRAN](https://CRAN.R-project.org/package=contabilidados). A partir de uma única base com as contas das demonstrações contábeis, ele calcula indicadores de liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro e geração de valor. Cada indicador vem acompanhado da análise horizontal e vertical das contas usadas no cálculo e de um gráfico da evolução no período. Os indicadores seguem a literatura de análise das demonstrações contábeis, incluindo Penman (2013), *Financial Statement Analysis and Security Valuation*.
 
-O pacote substitui o antigo `cntdd`, que era instalado pelo GitHub.
+O pacote substitui o antigo `cntdd`, que não recebe mais atualizações. O passo a passo de instalação está no tutorial [Instalando o pacote contabilidados no R](pacotes/tutoriais/instalacao/instalacao.qmd).
 
 ::: {.pk-numeros}
 ::: {.pk-num}
@@ -260,7 +260,7 @@ No R, `citation("contabilidados")` mostra a referência da versão instalada, ta
 
 ## Tutoriais da versão anterior
 
-Os tutoriais abaixo foram escritos para o `cntdd`, versão anterior do pacote instalada pelo GitHub. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por `ind_liquidezSeca()`.
+Os tutoriais abaixo foram escritos para o `cntdd`, versão anterior do pacote. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por `ind_liquidezSeca()`.
 
 ::: {#tutoriais}
 :::

@@ -560,7 +560,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 <p>Os resultados mostram que o grupo com menor receita e baixa intensidade de imobilizado possui a menor dispersão (4,0%), o que indica que sua média é mais representativa e consistente. Já o grupo mais intensivo em imobilizado e com maior receita apresenta uma dispersão maior (10,6%), sugerindo maior variação nos valores observados.</p>
 <p>Essa análise pode ser aprofundada com a verificação dos valores máximos e mínimos de cada grupo, utilizando as funções <code>min</code> e <code>max</code>. No entanto, deixamos esse próximo passo com você. Faça seus próprios testes e explore suas bases de dados. A função <code>utl_tableStat</code> cumpriu seu papel. Agora é hora de colocar a mão na massa!</p>
 <blockquote class="blockquote">
-<p>Dúvidas como instalar o pacote cntdd? <a href="https://contabilidados.com.br/pacotes/utils/instalacntdd/instalacntdd.html" target="_blank">Acesse Aqui</a></p>
+<p>Dúvidas como instalar o pacote cntdd? <a href="https://contabilidados.com.br/pacotes/tutoriais/instalacao/instalacao.html" target="_blank">Acesse Aqui</a></p>
 </blockquote>
 
 
@@ -870,7 +870,7 @@ Ele utiliza o <strong>Winget</strong>, o gerenciador oficial de aplicativos do W
 <item>
   <title>Instalando o pacote CNTDD no R</title>
   <dc:creator>Alexsandro Prado</dc:creator>
-  <link>https://contabilidados.com.br/pacotes/utils/instalacntdd/instalacntdd.html</link>
+  <link>https://contabilidados.com.br/pacotes/tutoriais/instalacao/instalacao.html</link>
   <description><![CDATA[ <style> body {text-align: justify} </style>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><img src="https://contabilidados.com.br/pacotes/utils/instalacntdd/instalacntdd_logo.png" title="logo" class="img-fluid quarto-figure quarto-figure-center figure-img" width="245"></p>
@@ -1063,7 +1063,7 @@ $ flxCxFinanc       &lt;int&gt; -87013, -79850, -199408, -118347, 105061, -24182
   <category>Contabilidade</category>
   <category>Analytics</category>
   <category>R</category>
-  <guid>https://contabilidados.com.br/pacotes/utils/instalacntdd/instalacntdd.html</guid>
+  <guid>https://contabilidados.com.br/pacotes/tutoriais/instalacao/instalacao.html</guid>
   <pubDate>Fri, 01 Mar 2024 03:00:00 GMT</pubDate>
   <media:content url="https://contabilidados.com.br/pacotes/utils/instalacntdd/instalacntdd_destaque.png" medium="image" type="image/png" height="144" width="144"/>
 </item>

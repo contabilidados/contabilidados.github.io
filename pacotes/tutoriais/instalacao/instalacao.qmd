@@ -1,0 +1,140 @@
+---
+title: "Instalando o pacote contabilidados no R"
+subtitle: "Instalação pelo CRAN, primeiros passos e atualização"
+description: "Como instalar o pacote contabilidados pelo CRAN, verificar a instalação, dar os primeiros passos, consultar a documentação e manter o pacote atualizado."
+author: "Alexsandro Prado"
+categories:
+  - contabilidados
+  - R
+  - Instalação
+date: 2026-11-30
+toc: true
+image: "instalacao_destaque.png"
+image-alt: "Logotipo hexagonal do pacote contabilidados"
+aliases:
+  - /pacotes/utils/instalacntdd/instalacntdd.html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = NA,
+                      fig.align = "center", out.width = "100%", fig.width = 8,
+                      fig.height = 4.5, dpi = 150)
+```
+
+![](contabilidados_logo.png){fig-align="center" width="220" fig-alt="Logotipo hexagonal do pacote contabilidados"}
+
+O **contabilidados** é o pacote R do grupo ContabiliDados para análise de dados contábeis e financeiros. Ele é distribuído exclusivamente pelo CRAN (Comprehensive R Archive Network), o repositório oficial de pacotes do R, e por isso a instalação segue o mesmo caminho de qualquer outro pacote: uma única linha de código, sem ferramentas adicionais. O pacote substitui o antigo `cntdd`, que era instalado de outra forma e não recebe mais atualizações.
+
+## Pré-requisitos
+
+Para instalar o pacote, basta ter:
+
+1. o R na versão 4.1.0 ou mais recente, disponível no [site do CRAN](https://cran.r-project.org);
+2. conexão com a internet no momento da instalação.
+
+O uso de uma IDE (ambiente de desenvolvimento integrado), como o [RStudio](https://posit.co/download/rstudio-desktop/) ou o [Positron](https://positron.posit.co), é recomendado, porém não obrigatório. Não é necessário instalar Git, `devtools` nem Rtools, uma vez que o pacote não exige compilação.
+
+A versão do R em uso pode ser conferida no console:
+
+```{r, eval=FALSE}
+R.version.string
+```
+
+## Instalação
+
+No console do R, executa-se:
+
+```{r, eval=FALSE}
+install.packages("contabilidados")
+```
+
+Os pacotes dos quais o contabilidados depende (como `dplyr`, `ggplot2`, `readxl`, `shiny` e `DT`) são baixados e instalados automaticamente na mesma operação. A instalação é feita uma única vez por computador; nas sessões seguintes, basta carregar o pacote.
+
+## Verificando a instalação
+
+Para carregar o pacote e confirmar a versão instalada:
+
+```{r}
+library(contabilidados)
+packageVersion("contabilidados")
+```
+
+A lista completa de funções e bases disponíveis pode ser obtida com:
+
+```{r}
+ls("package:contabilidados")
+```
+
+As funções iniciadas por `ind_` calculam indicadores e análises; as iniciadas por `cntdd_` são utilitários; e as iniciadas por `dt_` são bases de dados incluídas no pacote.
+
+## Primeiros passos
+
+O pacote traz a base `dt_exemplo`, com seis anos de demonstrações contábeis de uma empresa fictícia. Com ela, é possível testar qualquer função sem preparar dados. O cálculo da liquidez corrente, por exemplo, devolve o indicador, a análise horizontal e a análise vertical das contas utilizadas:
+
+```{r}
+lc <- ind_liquidezCorrente(dt_exemplo, numDecimal = 2)
+summary(lc, tipo = "indicador")
+```
+
+O gráfico da evolução do indicador é obtido com `plot()`:
+
+```{r}
+plot(lc)
+```
+
+Para quem prefere não programar, `cntdd_explorador()` abre um aplicativo no navegador, no qual se escolhe a base, o indicador e os argumentos por meio de menus:
+
+```{r, eval=FALSE}
+cntdd_explorador()
+```
+
+## Consultando a documentação
+
+Cada função tem uma página de ajuda com a descrição, os argumentos, a fórmula e exemplos:
+
+```{r, eval=FALSE}
+?ind_liquidezCorrente
+help(package = "contabilidados")
+```
+
+Os argumentos de uma função e seus valores padrão também podem ser vistos em formato de tabela:
+
+```{r}
+cntdd_args(ind_liquidezSeca)
+```
+
+O [manual de referência em PDF](https://cran.r-project.org/web/packages/contabilidados/contabilidados.pdf) reúne a documentação de todas as funções, e a [página do pacote](/cntdd.html) apresenta as funções organizadas por grupo.
+
+## Atualizando o pacote
+
+Novas versões são publicadas no CRAN. Para atualizar, reinstala-se o pacote ou utiliza-se a função de atualização do R:
+
+```{r, eval=FALSE}
+install.packages("contabilidados")
+# ou
+update.packages(oldPkgs = "contabilidados", ask = FALSE)
+```
+
+A versão disponível no CRAN pode ser consultada na [página do pacote no CRAN](https://CRAN.R-project.org/package=contabilidados).
+
+## Quem usava o cntdd
+
+O `cntdd` foi substituído pelo contabilidados, e alguns nomes de funções mudaram. A liquidez seca, por exemplo, era calculada por `ind_liqSeca()` e agora é calculada por `ind_liquidezSeca()`. Dessa forma, scripts antigos devem ser revisados com o auxílio de `ls("package:contabilidados")` e da página de ajuda de cada função. Caso o pacote antigo ainda esteja instalado, ele pode ser removido com:
+
+```{r, eval=FALSE}
+remove.packages("cntdd")
+```
+
+## Problemas comuns
+
+- **"package 'contabilidados' is not available"**: em geral, indica que a versão do R é anterior à 4.1.0. Nesse caso, deve-se atualizar o R e repetir a instalação. Se o problema persistir, convém informar o repositório explicitamente: `install.packages("contabilidados", repos = "https://cloud.r-project.org")`.
+- **Erro ao instalar uma dependência no Linux**: alguns pacotes dos quais o contabilidados depende, como o `curl`, são compilados a partir do código-fonte no Linux e exigem bibliotecas do sistema. No Ubuntu e no Debian, o comando `sudo apt install libcurl4-openssl-dev libssl-dev` costuma resolver.
+- **Erro ao carregar o pacote após atualizar o R**: os pacotes precisam ser reinstalados quando o R muda de versão, por exemplo, da 4.4 para a 4.5.
+
+## Como citar
+
+A referência do pacote, nos formatos texto e BibTeX, é obtida com:
+
+```{r, eval=FALSE}
+citation("contabilidados")
+```
