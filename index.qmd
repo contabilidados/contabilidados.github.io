@@ -38,7 +38,7 @@ image-alt: "Logo do ContabiliDados"
 comments: false
 toc: false
 pagetitle: "contabiliDados"
-description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de Ciências Contábeis da UFERSA: posts, eventos e o pacote R contabilidados."
+description: "Grupo de pesquisa e extensão em contabilidade, finanças e dados do curso de Ciências Contábeis da UFERSA: posts, eventos e o pacote R contabilidados."
 ---
 
 ::: {.nv-main}
@@ -47,7 +47,7 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
 <section class="nv-hero">
   <div class="nv-hero-in">
     <div class="nv-hero-txt">
-      <span class="nv-kicker">Grupo de pesquisa · Ciências Contábeis · UFERSA</span>
+      <span class="nv-kicker">Grupo de pesquisa e extensão · Ciências Contábeis · UFERSA</span>
       <h1>Contabilidade, finanças e <em>dados</em> para decisões melhores</h1>
       <p>Textos, eventos e o pacote R <code>contabilidados</code> para transformar dados contábeis e financeiros em informação útil.</p>
       <div class="nv-botoes">
