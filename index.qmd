@@ -52,7 +52,7 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
       <p>Textos, eventos e o pacote R <code>contabilidados</code> para transformar dados contábeis e financeiros em informação útil.</p>
       <div class="nv-botoes">
         <a class="nv-btn nv-btn-prim" href="posts.html">Explorar os posts</a>
-        <a class="nv-btn nv-btn-sec" href="cntdd.html">Conhecer o pacote</a>
+        <a class="nv-btn nv-btn-sec" href="pacotecontabilidados.html">Conhecer o pacote</a>
       </div>
     </div>
     <div class="nv-numeros">
@@ -107,7 +107,7 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
 ::: {.nv-secao}
 ::: {.nv-cab}
 ## Pacote contabilidados {.unlisted .unnumbered}
-[Documentação <i class="bi bi-arrow-right"></i>](cntdd.qmd)
+[Documentação <i class="bi bi-arrow-right"></i>](pacotecontabilidados.qmd)
 :::
 
 ```{=html}
@@ -115,7 +115,7 @@ description: "Grupo de pesquisa em contabilidade, finanças e dados do curso de 
   <div>
     <p>Uma base, várias análises: o pacote R do grupo, disponível no CRAN, calcula 40 indicadores e análises contábeis e financeiras com análise horizontal, vertical e gráfico de evolução.</p>
     <pre class="sourceCode r"><code>install.packages("contabilidados")</code></pre>
-    <a class="nv-btn nv-btn-prim" href="cntdd.html">Ver funções e exemplos</a>
+    <a class="nv-btn nv-btn-prim" href="pacotecontabilidados.html">Ver funções e exemplos</a>
   </div>
   <ul>
     <li>Liquidez, endividamento, prazos e ciclos</li>

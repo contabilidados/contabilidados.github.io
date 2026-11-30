@@ -29,7 +29,7 @@ Projetos de iniciação científica, TCCs e dissertações em contabilidade fina
 
 ### Análise de dados
 
-Prática com R, bases da CVM e da B3, Economatica e microdados públicos, com apoio do pacote [contabilidados](cntdd.qmd).
+Prática com R, bases da CVM e da B3, Economatica e microdados públicos, com apoio do pacote [contabilidados](pacotecontabilidados.qmd).
 :::
 
 ::: {.nv-part-card}

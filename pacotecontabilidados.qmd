@@ -14,6 +14,8 @@ title-block-banner: false
 image: pacotes/figs/explorador.webp
 image-alt: "Explorador de Indicadores Contábeis e Financeiros do pacote contabilidados"
 comments: false
+aliases:
+  - /cntdd.html
 toc: true
 toc-title: "Nesta página"
 ---

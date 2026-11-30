@@ -60,7 +60,7 @@ companhias abertas (DFP, ITR, FRE, FCA e Informe de Governança).
 | Home | `index.qmd` | Abertura, posts recentes, áreas temáticas, eventos e pacote `contabilidados` |
 | Posts | `posts.qmd` e `posts/` | Textos organizados em Contabilidade, Finanças e Análise de Dados, com abas e busca |
 | Eventos | `meetings.qmd` e `eventos/` | Palestras, minicursos e participações em congressos |
-| Pacote R | `cntdd.qmd` e `pacotes/` | Documentação do pacote `contabilidados` e tutoriais da versão anterior (`cntdd`) |
+| Pacote R | `pacotecontabilidados.qmd` e `pacotes/` | Página do pacote `contabilidados` e tutoriais (`pacotes/tutoriais/`) |
 | Dashboard | menu do `_quarto.yml` | Links DFs CVM (`cntdd_linksDFS/`), Indicadores e Mercado de Trabalho |
 | Sobre | `membros.qmd` e `curriculum/` | Apresentação do grupo e perfis de professores e alunos |
 

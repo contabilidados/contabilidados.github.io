@@ -29,7 +29,7 @@ v <- function(d, conta) d$valor[d$contas == conta]
 
 A Demonstração do Resultado do Exercício (DRE) mostra como a receita de uma empresa se transforma em lucro. Entre a primeira e a última linha estão os custos, as despesas operacionais, a depreciação, os juros, os tributos sobre o lucro e a distribuição de dividendos. Em uma tabela, essas etapas aparecem como uma lista de números. Em um gráfico, fica claro quanto cada uma consome da receita.
 
-A função `ind_analisaDRE()` do pacote [contabilidados](/cntdd.html) faz esse gráfico com uma linha de código. Ela ajuda a compreender conceitos como lucro bruto, EBITDA, EBIT, NOPAT, lucro antes dos impostos, lucro líquido e lucros retidos, e por isso funciona bem tanto em sala de aula quanto em uma primeira leitura das demonstrações de uma empresa.
+A função `ind_analisaDRE()` do pacote [contabilidados](/pacotecontabilidados.html) faz esse gráfico com uma linha de código. Ela ajuda a compreender conceitos como lucro bruto, EBITDA, EBIT, NOPAT, lucro antes dos impostos, lucro líquido e lucros retidos, e por isso funciona bem tanto em sala de aula quanto em uma primeira leitura das demonstrações de uma empresa.
 
 ## Instalação
 
@@ -118,4 +118,4 @@ Outros argumentos ajustam o gráfico:
 
 A função reconstrói a DRE apenas com as contas informadas: receita, custo, despesas operacionais sem depreciação, depreciação, juros, IR/CSLL e dividendos. Outras linhas da DRE real, como receitas financeiras, outras receitas e despesas operacionais, resultado de equivalência patrimonial e operações descontinuadas, ficam de fora. Por isso, ao usar dados de uma empresa, vale comparar o lucro líquido da tabela de `verDados = TRUE` com o lucro líquido publicado. Se houver diferença relevante, ela indica quais linhas estão faltando na análise.
 
-As demais funções do pacote, como ROS, ROE, ROA, análise Dupont e ciclos operacional e financeiro, estão na [página do pacote](/cntdd.html).
+As demais funções do pacote, como ROS, ROE, ROA, análise Dupont e ciclos operacional e financeiro, estão na [página do pacote](/pacotecontabilidados.html).

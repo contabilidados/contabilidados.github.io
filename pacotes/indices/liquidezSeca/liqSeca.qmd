@@ -16,7 +16,7 @@ editor:
 ---
 
 ::: {.pk-aviso}
-Este tutorial usa o `cntdd`, versão anterior do pacote. A versão atual se chama **contabilidados** e está no CRAN: `install.packages("contabilidados")`. Veja as funções na [página do pacote](/cntdd.html).
+Este tutorial usa o `cntdd`, versão anterior do pacote. A versão atual se chama **contabilidados** e está no CRAN: `install.packages("contabilidados")`. Veja as funções na [página do pacote](/pacotecontabilidados.html).
 :::
 
 ```{r setup, include=FALSE}
