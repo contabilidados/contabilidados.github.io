@@ -3,7 +3,8 @@ title: "Atualize seu ecossistema R com o cntdd updateR"
 subtitle: '"In God we trust, all others must bring data" - W. Edwards Deming'
 author: "Alexsandro Prado"
 categories:
-  - cntdd
+  - R
+  - Ferramentas
 date: 2025-10-28
 toc: true
 image: "cntddupdater.png"

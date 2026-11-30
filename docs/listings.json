@@ -62,7 +62,8 @@
     "listing": "/pacotecontabilidados.html",
     "items": [
       "/pacotes/tutoriais/analisaDRE/analisaDRE.html",
-      "/pacotes/tutoriais/instalacao/instalacao.html"
+      "/pacotes/tutoriais/instalacao/instalacao.html",
+      "/pacotes/tutoriais/liquidezSeca/liquidezSeca.html"
     ]
   },
   {
@@ -116,11 +117,7 @@
       "/eventos/introR/introR.html",
       "/eventos/CINCO_dez2023/CINCO_dadosContabeisR.html",
       "/eventos/economaticaR/economaticaR.html",
-      "/eventos/treinamentoeconomatica/treinamentoeconomatica.html",
-      "/pacotes/tutoriais/analisaDRE/analisaDRE.html",
-      "/pacotes/utils/cntddupdater/cntddupdater.html",
-      "/pacotes/tutoriais/instalacao/instalacao.html",
-      "/pacotes/indices/liquidezSeca/liqSeca.html"
+      "/eventos/treinamentoeconomatica/treinamentoeconomatica.html"
     ]
   },
   {

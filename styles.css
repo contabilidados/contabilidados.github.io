@@ -1198,6 +1198,8 @@ footer.footer .nav-footer .rodape-nota a.licenca-cc .cc-txt { text-decoration: u
 .nv-pk-box > * { min-width: 0; }
 #quarto-document-content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 991.98px) { html, body { overflow-x: clip; } }
-.nv-pk-box pre code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85em}
-.nv-pk-box pre code{font-size:.74em}
-@media (max-width:400px){.nv-pk-box{padding:.9rem .85rem}.nv-pk-box pre{padding:.5rem .6rem}}
+.nv-pk-box pre code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .74em; }
+@media (max-width: 400px) {
+  .nv-pk-box { padding: .9rem .85rem; }
+  .nv-pk-box pre { padding: .5rem .6rem; }
+}

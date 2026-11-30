@@ -1,0 +1,107 @@
+---
+title: "Índice de Liquidez Seca"
+subtitle: "Cálculo e análise com a função ind_liquidezSeca()"
+description: "Como calcular e interpretar o índice de liquidez seca com a função ind_liquidezSeca() do pacote contabilidados, com análise horizontal, vertical e gráfico de evolução."
+author: "Kléber Formiga Miranda"
+categories:
+  - contabilidados
+  - Liquidez
+date: 2026-11-30
+toc: true
+image: "contasReceber.jpg"
+image-alt: "Foto ilustrativa de contas a receber"
+aliases:
+  - /pacotes/indices/liquidezSeca/liqSeca.html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = NA,
+                      fig.align = "center", out.width = "100%", fig.width = 8,
+                      fig.height = 4.5, dpi = 150)
+library(contabilidados)
+dec <- function(x, d = 2) format(round(x, d), decimal.mark = ",", nsmall = d)
+ls_ <- summary(ind_liquidezSeca(dt_exemplo), tipo = "indicador", formato = "vetor")
+lc_ <- summary(ind_liquidezCorrente(dt_exemplo), tipo = "indicador", formato = "vetor")
+```
+
+## O que é a liquidez seca
+
+A liquidez seca mede a capacidade de uma empresa de pagar suas obrigações de curto prazo sem depender da venda dos estoques. Ela é calculada por:
+
+$$
+\text{Liquidez Seca} = \frac{AC - Est}{PC}
+$$
+
+em que **AC** é o ativo circulante, **Est** são os estoques e **PC** é o passivo circulante.
+
+Os estoques ficam de fora porque, entre os ativos circulantes, costumam ser os de conversão em caixa mais lenta e incerta: precisam ser vendidos e, muitas vezes, recebidos a prazo. Por isso, o indicador é especialmente útil quando há sinais de dificuldade no giro dos estoques, como queda de vendas, produtos obsoletos ou sazonalidade. Valores acima de 1 indicam que os ativos circulantes sem os estoques cobrem o passivo circulante; abaixo de 1, a empresa depende da venda dos estoques para honrar as dívidas de curto prazo.
+
+## Instalação
+
+```{r, eval=FALSE}
+install.packages("contabilidados")
+library(contabilidados)
+```
+
+## Calculando o indicador
+
+A função `ind_liquidezSeca()` recebe uma base com uma linha por período e uma coluna por conta. Com a base de exemplo do pacote:
+
+```{r}
+ls <- ind_liquidezSeca(dt_exemplo, numDecimal = 2)
+summary(ls)
+```
+
+O resultado reúne três partes:
+
+1. **Indicador**: a liquidez seca de cada ano;
+2. **Análise horizontal (AH)**: a variação de cada conta em relação ao ano anterior;
+3. **Análise vertical (AV)**: o peso de cada conta no ativo total.
+
+Cada parte pode ser obtida separadamente com `summary(ls, tipo = "indicador")`, `tipo = "ah"` ou `tipo = "av"`. Já `cntdd_contas(ls)` mostra os valores das contas usadas no cálculo.
+
+## Gráfico de evolução
+
+```{r}
+plot(ls)
+```
+
+## Interpretando os resultados
+
+Na empresa de exemplo, a liquidez seca caiu de `r dec(ls_[["2020"]])` em 2020 para `r dec(ls_[["2025"]])` em 2025. A análise horizontal ajuda a entender o movimento: nos últimos anos, o passivo circulante cresceu mais rápido que o ativo circulante, enquanto os estoques aumentaram.
+
+A comparação com a liquidez corrente, que inclui os estoques, mostra por que o indicador importa:
+
+```{r}
+lc <- ind_liquidezCorrente(dt_exemplo, numDecimal = 2)
+plot(lc)
+```
+
+Em 2025, a liquidez corrente ainda está acima de 1 (`r dec(lc_[["2025"]])`), mas a liquidez seca está abaixo (`r dec(ls_[["2025"]])`). Ou seja, os ativos circulantes só cobrem o passivo circulante se os estoques forem vendidos. Se as vendas desacelerarem, a empresa pode ter dificuldade para pagar as dívidas de curto prazo.
+
+## Usando seus próprios dados
+
+A função usa, por padrão, as colunas `ativoCirc`, `estoques`, `passivoCirc` e `ativoTotal`. Se a sua base tiver outros nomes, basta indicá-los:
+
+```{r, eval=FALSE}
+minha_base <- readxl::read_excel("balanco.xlsx")
+
+ind_liquidezSeca(
+  minha_base,
+  periodo     = "exercicio",
+  ativoCirc   = "AC",
+  estoques    = "estoque",
+  passivoCirc = "PC",
+  bases_av    = list(AT = c("estoque", "AC", "PC"))
+)
+```
+
+Todos os argumentos da função e seus valores padrão podem ser vistos com:
+
+```{r}
+cntdd_args(ind_liquidezSeca)
+```
+
+Os argumentos `titulo`, `subtitulo`, `rodape`, `cor_linha` e `numDecimal` personalizam o gráfico, e `isPerc = TRUE` apresenta o indicador em percentual.
+
+As demais funções de liquidez (`ind_liquidezCorrente()`, `ind_liquidezImediata()` e `ind_liquidezGeral()`) seguem a mesma lógica e estão na [página do pacote](/pacotecontabilidados.html).

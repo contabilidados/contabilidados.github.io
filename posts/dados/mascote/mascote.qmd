@@ -10,7 +10,7 @@ description: |
   contabiliDados, simbolizando criatividade, resiliência e
   inovação em pesquisas de dados contábeis.
 categories:
-- cntdd
+- contabilidados
 date: 2025-01-03
 toc: true
 image: "mascote.jpg"

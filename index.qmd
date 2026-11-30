@@ -113,7 +113,7 @@ description: "Grupo de pesquisa e extensão em contabilidade, finanças e dados 
 ```{=html}
 <div class="nv-pk-box">
   <div>
-    <p>Uma base, várias análises: o pacote R do grupo, disponível no CRAN, calcula 40 indicadores e análises contábeis e financeiras com análise horizontal, vertical e gráfico de evolução.</p>
+    <p>Uma base, várias análises: o pacote R do grupo, disponível no CRAN, calcula indicadores e análises contábeis e financeiras com análise horizontal, vertical e gráfico de evolução.</p>
     <pre class="sourceCode r"><code>install.packages("contabilidados")</code></pre>
     <a class="nv-btn nv-btn-prim" href="pacotecontabilidados.html">Ver funções e exemplos</a>
   </div>

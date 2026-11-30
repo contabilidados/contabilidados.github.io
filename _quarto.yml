@@ -42,7 +42,6 @@ website:
         aria-label: E-mail do ContabiliDados
     border: true
   twitter-card:
-    creator: "@cntdd"
     card-style: summary_large_image
   navbar:
     logo: "logo.png"

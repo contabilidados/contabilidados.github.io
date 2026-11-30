@@ -1,7 +1,7 @@
 ---
 title: "Pacote contabilidados"
 subtitle: "Uma base, várias análises: indicadores contábeis e financeiros em R"
-description: "Pacote R do ContabiliDados, disponível no CRAN: 40 funções de indicadores e análises (liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro, EVA e WACC), análise horizontal e vertical e um explorador interativo."
+description: "Pacote R do ContabiliDados, disponível no CRAN: funções de indicadores e análises (liquidez, endividamento, prazos e ciclos, rentabilidade, capital de giro, EVA e WACC), análise horizontal e vertical e um explorador interativo."
 listing:
   - id: tutoriais-novos
     contents: pacotes/tutoriais/*/*.qmd
@@ -19,6 +19,12 @@ aliases:
 toc: true
 toc-title: "Nesta página"
 ---
+
+```{r setup, include=FALSE}
+library(contabilidados)
+versao <- as.character(packageVersion("contabilidados"))
+n_ind <- sum(grepl("^ind_", getNamespaceExports("contabilidados")))
+```
 
 ::: {.pk-pagina}
 
@@ -38,7 +44,7 @@ O pacote substitui o antigo `cntdd`, que não recebe mais atualizações. O pass
 
 ::: {.pk-numeros}
 ::: {.pk-num}
-**40**
+**`r n_ind`**
 
 funções de indicadores e análises
 :::
@@ -235,7 +241,7 @@ cntdd_consultaCNPJ(c("24529265000140"))
 O pacote é mantido por [Kléber Formiga Miranda](curriculum/profs/kleber.qmd), com contribuições de [Alexsandro Prado](curriculum/profs/alexsandro.qmd) (função `cntdd_consultaCNPJ`, revisão e ideias) e [Yuri Gomes Paiva Azevedo](curriculum/profs/yuri.qmd) (revisão e ideias). A licença é GPL-3.
 
 ::: {.pk-cita}
-MIRANDA, Kléber Formiga; PRADO, Alexsandro Gonçalves da Silva; AZEVEDO, Yuri Gomes Paiva. **contabilidados**: accounting and financial data analysis. Versão 0.1.4. [*S. l.*]: CRAN, 2026. Pacote R. Disponível em: <https://CRAN.R-project.org/package=contabilidados>.
+MIRANDA, Kléber Formiga; PRADO, Alexsandro Gonçalves da Silva; AZEVEDO, Yuri Gomes Paiva. **contabilidados**: accounting and financial data analysis. Versão `r versao`. [*S. l.*]: CRAN, 2026. Pacote R. Disponível em: <https://CRAN.R-project.org/package=contabilidados>.
 :::
 
 No R, `citation("contabilidados")` mostra a referência da versão instalada, também em BibTeX.
