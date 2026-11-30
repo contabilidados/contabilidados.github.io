@@ -9,15 +9,6 @@ listing:
     fields: [image, date, title, subtitle, author]
     sort: "date desc"
     categories: false
-  - id: tutoriais
-    contents:
-      - pacotes/indices/*/*.qmd
-      - pacotes/utils/*/*.qmd
-    type: default
-    fields: [image, date, title, subtitle, categories]
-    sort: "date desc"
-    categories: false
-    page-size: 6
 page-layout: article
 title-block-banner: false
 image: pacotes/figs/explorador.webp
@@ -258,11 +249,5 @@ No R, `citation("contabilidados")` mostra a referência da versão instalada, ta
 - [Manual de referência (PDF)](https://cran.r-project.org/web/packages/contabilidados/contabilidados.pdf)
 - [Painel de indicadores das companhias abertas](https://contabilidados.com.br/cntdd_indicadores/), que aplica indicadores semelhantes aos dados da CVM
 
-## Tutoriais da versão anterior
-
-Os tutoriais abaixo foram escritos para o `cntdd`, versão anterior do pacote. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por `ind_liquidezSeca()`.
-
-::: {#tutoriais}
-:::
 
 :::

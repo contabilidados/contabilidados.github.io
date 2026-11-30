@@ -144,34 +144,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       window['quarto-listing-loaded']();
     }
   })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-tutoriais .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-tutoriais'] = new List('listing-tutoriais', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-H9V60F0CZM"></script>
 
@@ -732,7 +704,7 @@ Kléber Formiga Miranda
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="Y29udGFiaWxpZGFkb3MlMkNSJTJDSW5zdGFsYSVDMyVBNyVDMyVBM28=" data-listing-date-sort="1796007600000" data-listing-file-modified-sort="1796036090730" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="692">
+<div class="quarto-post image-right" data-index="1" data-categories="Y29udGFiaWxpZGFkb3MlMkNSJTJDSW5zdGFsYSVDMyVBNyVDMyVBM28=" data-listing-date-sort="1796007600000" data-listing-file-modified-sort="1796036176534" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="691">
 <div class="thumbnail"><a href="./pacotes/tutoriais/instalacao/instalacao.html" class="no-external">
 
 <img loading="lazy" src="./pacotes/tutoriais/instalacao/instalacao_destaque.png" class="thumbnail-image" alt="Logotipo hexagonal do pacote contabilidados">
@@ -768,71 +740,6 @@ Alexsandro Prado
 <li><a href="https://cran.r-project.org/web/packages/contabilidados/contabilidados.pdf">Manual de referência (PDF)</a></li>
 <li><a href="https://contabilidados.com.br/cntdd_indicadores/">Painel de indicadores das companhias abertas</a>, que aplica indicadores semelhantes aos dados da CVM</li>
 </ul>
-</section>
-<section id="tutoriais-da-versão-anterior" class="level2">
-<h2 class="anchored" data-anchor-id="tutoriais-da-versão-anterior">Tutoriais da versão anterior</h2>
-<p>Os tutoriais abaixo foram escritos para o <code>cntdd</code>, versão anterior do pacote. Algumas funções mudaram de nome no contabilidados. A liquidez seca, por exemplo, agora é calculada por <code>ind_liquidezSeca()</code>.</p>
-<div id="listing-tutoriais" class="quarto-listing quarto-listing-container-default">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="Y250ZGQ=" data-listing-date-sort="1761620400000" data-listing-file-modified-sort="1794968544000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="373">
-<div class="thumbnail"><a href="./pacotes/utils/cntddupdater/cntddupdater.html" class="no-external">
-
-<img loading="lazy" src="./pacotes/utils/cntddupdater/cntddupdater.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./pacotes/utils/cntddupdater/cntddupdater.html" class="no-external">Atualize seu ecossistema R com o cntdd updateR</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./pacotes/utils/cntddupdater/cntddupdater.html" class="no-external">“In God we trust, all others must bring data” - W. Edwards Deming</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y250ZGQ='); return false;">cntdd</div>
-
-</div>
-</div>
-<div class="metadata">
-<a href="./pacotes/utils/cntddupdater/cntddupdater.html" class="no-external">
-<div class="listing-date">
-28 de out. de 2025
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="Y250ZGQlMkNQYWNvdGVz" data-listing-date-sort="1583118000000" data-listing-file-modified-sort="1796031465506" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1683">
-<div class="thumbnail"><a href="./pacotes/indices/liquidezSeca/liqSeca.html" class="no-external">
-
-<img loading="lazy" src="./pacotes/indices/liquidezSeca/figs/contasReceber.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./pacotes/indices/liquidezSeca/liqSeca.html" class="no-external">Índice de Liquidez Seca</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./pacotes/indices/liquidezSeca/liqSeca.html" class="no-external"></a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y250ZGQ='); return false;">cntdd</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFjb3Rlcw=='); return false;">Pacotes</div>
-
-</div>
-</div>
-<div class="metadata">
-<a href="./pacotes/indices/liquidezSeca/liqSeca.html" class="no-external">
-<div class="listing-date">
-2 de mar. de 2020
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class="listing-no-matching d-none">Nenhum item correspondente</div>
-</div>
 </section>
 </div>
 
