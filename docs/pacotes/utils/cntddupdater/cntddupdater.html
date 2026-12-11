@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Alexsandro Prado">
-<meta name="description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+<meta name="description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Quarto, o Pandoc, o TinyTeX, os pacotes usados no contabiliDados e, se você quiser, o Rtools.">
 
 <title>Atualize seu ecossistema R com o cntdd updateR – contabiliDados</title>
 <style>
@@ -128,7 +128,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Atualize seu ecossistema R com o cntdd updateR – contabiliDados">
-<meta property="og:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+<meta property="og:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Quarto, o Pandoc, o TinyTeX, os pacotes usados no contabiliDados e, se você quiser, o Rtools.">
 <meta property="og:image" content="https://contabilidados.com.br/pacotes/utils/cntddupdater/icone.png">
 <meta property="og:site_name" content="contabiliDados">
 <meta property="og:locale" content="pt_BR">
@@ -136,7 +136,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 <meta property="og:image:width" content="512">
 <meta property="og:image:alt" content="Ícone do cntdd updateR">
 <meta name="twitter:title" content="Atualize seu ecossistema R com o cntdd updateR – contabiliDados">
-<meta name="twitter:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+<meta name="twitter:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Quarto, o Pandoc, o TinyTeX, os pacotes usados no contabiliDados e, se você quiser, o Rtools.">
 <meta name="twitter:image" content="https://contabilidados.com.br/pacotes/utils/cntddupdater/icone.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image-height" content="512">
@@ -387,7 +387,10 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#o-que-o-cntdd-updater-faz" id="toc-o-que-o-cntdd-updater-faz" class="nav-link active" data-scroll-target="#o-que-o-cntdd-updater-faz">💡 O que o cntdd updateR faz</a></li>
+  <li><a href="#o-que-o-cntdd-updater-faz" id="toc-o-que-o-cntdd-updater-faz" class="nav-link active" data-scroll-target="#o-que-o-cntdd-updater-faz">💡 O que o cntdd updateR faz</a>
+  <ul class="collapse">
+  <li><a href="#o-rtools-é-opcional" id="toc-o-rtools-é-opcional" class="nav-link" data-scroll-target="#o-rtools-é-opcional">O Rtools é opcional</a></li>
+  </ul></li>
   <li><a href="#você-vê-tudo-o-que-está-sendo-feito" id="toc-você-vê-tudo-o-que-está-sendo-feito" class="nav-link" data-scroll-target="#você-vê-tudo-o-que-está-sendo-feito">🔎 Você vê tudo o que está sendo feito</a></li>
   <li><a href="#como-usar-o-cntdd-updater" id="toc-como-usar-o-cntdd-updater" class="nav-link" data-scroll-target="#como-usar-o-cntdd-updater">🖱️ Como usar o cntdd updateR</a>
   <ul class="collapse">
@@ -415,7 +418,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 
 <div>
   <div class="description">
-    Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.
+    Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Quarto, o Pandoc, o TinyTeX, os pacotes usados no contabiliDados e, se você quiser, o Rtools.
   </div>
 </div>
 
@@ -467,7 +470,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>O aplicativo foi refeito: janela nova, mais programas, o pacote <code>contabilidados</code> direto do CRAN, a reinstalação dos pacotes quando o R muda de versão e um atalho que abre sem os avisos do Windows.</p>
+<p>O aplicativo foi refeito: janela nova, mais programas, o pacote <code>contabilidados</code> direto do CRAN, a reinstalação dos pacotes quando o R muda de versão, um atalho que abre sem os avisos do Windows e o Rtools como etapa opcional.</p>
 </div>
 </div>
 <section id="o-que-o-cntdd-updater-faz" class="level2">
@@ -485,35 +488,49 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>R, RStudio e Rtools</strong></td>
+<td><strong>R e RStudio</strong></td>
 <td>Instala o que falta e atualiza o que já existe, pelo winget, o gerenciador de aplicativos do Windows</td>
 </tr>
 <tr class="even">
+<td><strong>Rtools (opcional)</strong></td>
+<td>Só entra na atualização se você marcar a caixa ao lado do nome (veja abaixo)</td>
+</tr>
+<tr class="odd">
 <td><strong>Quarto e Pandoc</strong></td>
 <td>Instala ou atualiza as ferramentas usadas para gerar relatórios, artigos e apresentações</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>TinyTeX</strong></td>
 <td>Instala a distribuição LaTeX que o Quarto usa para gerar PDF</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Pacotes do R anterior</strong></td>
 <td>Quando o R muda de versão (da 4.4 para a 4.5, por exemplo), reinstala no R novo os pacotes que você tinha na versão anterior, depois de mostrar a lista e pedir confirmação</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Pacotes do CRAN</strong></td>
 <td>Atualiza todos os pacotes instalados</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>tidyverse, contabilidados e quarto</strong></td>
 <td>Instala ou atualiza os pacotes usados nas aulas e nos tutoriais do site, e remove o antigo <code>cntdd</code>, se ele existir</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Verificação do ambiente</strong></td>
-<td>Carrega os pacotes, compila um código C com o Rtools, testa o Pandoc, gera um documento com o Quarto e confere o TinyTeX</td>
+<td>Carrega os pacotes, testa o Pandoc, gera um documento com o Quarto, confere o TinyTeX e, se o Rtools estiver marcado ou instalado, compila um código C com ele</td>
 </tr>
 </tbody>
 </table>
+<section id="o-rtools-é-opcional" class="level3">
+<h3 class="anchored" data-anchor-id="o-rtools-é-opcional">O Rtools é opcional</h3>
+<p>O Rtools serve para compilar pacotes a partir do código-fonte, por exemplo pacotes instalados do GitHub. Os pacotes do CRAN para Windows já vêm compilados, então a maioria dos alunos não precisa dele.</p>
+<p>Na tabela do aplicativo, o Rtools aparece com uma <strong>caixa ao lado do nome</strong>:</p>
+<ul>
+<li><strong>desmarcada:</strong> a etapa é pulada e aparece como “Não marcado (opcional)”;</li>
+<li><strong>marcada:</strong> o Rtools é instalado ou, se já existir, atualizado.</li>
+</ul>
+<p>Na primeira vez, a caixa já vem marcada se o Rtools estiver instalado no computador, para ele continuar sendo atualizado. Depois disso, o aplicativo lembra a sua última escolha.</p>
+</section>
 </section>
 <section id="você-vê-tudo-o-que-está-sendo-feito" class="level2">
 <h2 class="anchored" data-anchor-id="você-vê-tudo-o-que-está-sendo-feito">🔎 Você vê tudo o que está sendo feito</h2>
@@ -538,7 +555,8 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 <li>Antes de abrir o arquivo, clique nele com o <strong>botão direito do mouse</strong>, escolha <strong>Propriedades</strong>, marque <strong>Desbloquear</strong> e clique em <strong>OK</strong>. Assim o Windows não mostra o aviso de arquivo baixado da internet.</li>
 <li>Feche o RStudio e outras sessões do R.</li>
 <li>Dê <strong>duplo clique</strong> no arquivo e clique em <strong>Sim</strong> no aviso de administrador. Essa autorização só é pedida na primeira vez.</li>
-<li>Confira a lista de etapas e clique em <strong>Atualizar</strong>.</li>
+<li>Confira a lista de etapas. Se quiser o Rtools, marque a caixa ao lado do nome dele.</li>
+<li>Clique em <strong>Atualizar</strong>.</li>
 </ol>
 <section id="das-próximas-vezes-use-o-atalho" class="level3">
 <h3 class="anchored" data-anchor-id="das-próximas-vezes-use-o-atalho">Das próximas vezes, use o atalho</h3>
@@ -574,7 +592,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="para-laboratórios">🏫 Para laboratórios</h2>
 <p>O suporte de TI pode atualizar várias máquinas sem abrir a janela. Em um prompt de comando aberto como administrador:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cntddupdateR.exe</span> <span class="at">--silencioso</span> <span class="at">--registro</span><span class="op">=</span><span class="st">"C:\registros\cntdd.txt"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>O registro de cada execução vai para o arquivo indicado. Sem o <code>--registro</code>, ele fica na pasta <code>C:\ProgramData\cntdd_updateR</code>. O código de saída indica o resultado:</p>
+<p>O registro de cada execução vai para o arquivo indicado. Sem o <code>--registro</code>, ele fica na pasta <code>C:\ProgramData\cntdd_updateR</code>. O Rtools só é incluído se já estiver instalado: acrescente <code>--rtools</code> para instalá-lo ou <code>--sem-rtools</code> para pulá-lo. O código de saída indica o resultado:</p>
 <ul>
 <li><code>0</code>: sucesso;</li>
 <li><code>1</code>: concluído com avisos;</li>

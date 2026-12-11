@@ -10,7 +10,7 @@ date-modified: 2026-12-11
 toc: true
 image: "icone.png"
 image-alt: "Ícone do cntdd updateR"
-description: "Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados."
+description: "Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Quarto, o Pandoc, o TinyTeX, os pacotes usados no contabiliDados e, se você quiser, o Rtools."
 editor:
   markdown:
     wrap: 72
@@ -30,20 +30,39 @@ testa se o ambiente funciona.
 
 O aplicativo foi refeito: janela nova, mais programas, o pacote
 `contabilidados` direto do CRAN, a reinstalação dos pacotes quando o R
-muda de versão e um atalho que abre sem os avisos do Windows.
+muda de versão, um atalho que abre sem os avisos do Windows e o Rtools
+como etapa opcional.
 :::
 
 ## 💡 O que o cntdd updateR faz
 
 | Etapa | O que acontece |
 |----|----|
-| **R, RStudio e Rtools** | Instala o que falta e atualiza o que já existe, pelo winget, o gerenciador de aplicativos do Windows |
+| **R e RStudio** | Instala o que falta e atualiza o que já existe, pelo winget, o gerenciador de aplicativos do Windows |
+| **Rtools (opcional)** | Só entra na atualização se você marcar a caixa ao lado do nome (veja abaixo) |
 | **Quarto e Pandoc** | Instala ou atualiza as ferramentas usadas para gerar relatórios, artigos e apresentações |
 | **TinyTeX** | Instala a distribuição LaTeX que o Quarto usa para gerar PDF |
 | **Pacotes do R anterior** | Quando o R muda de versão (da 4.4 para a 4.5, por exemplo), reinstala no R novo os pacotes que você tinha na versão anterior, depois de mostrar a lista e pedir confirmação |
 | **Pacotes do CRAN** | Atualiza todos os pacotes instalados |
 | **tidyverse, contabilidados e quarto** | Instala ou atualiza os pacotes usados nas aulas e nos tutoriais do site, e remove o antigo `cntdd`, se ele existir |
-| **Verificação do ambiente** | Carrega os pacotes, compila um código C com o Rtools, testa o Pandoc, gera um documento com o Quarto e confere o TinyTeX |
+| **Verificação do ambiente** | Carrega os pacotes, testa o Pandoc, gera um documento com o Quarto, confere o TinyTeX e, se o Rtools estiver marcado ou instalado, compila um código C com ele |
+
+### O Rtools é opcional
+
+O Rtools serve para compilar pacotes a partir do código-fonte, por
+exemplo pacotes instalados do GitHub. Os pacotes do CRAN para Windows já
+vêm compilados, então a maioria dos alunos não precisa dele.
+
+Na tabela do aplicativo, o Rtools aparece com uma **caixa ao lado do
+nome**:
+
+-   **desmarcada:** a etapa é pulada e aparece como "Não marcado
+    (opcional)";
+-   **marcada:** o Rtools é instalado ou, se já existir, atualizado.
+
+Na primeira vez, a caixa já vem marcada se o Rtools estiver instalado no
+computador, para ele continuar sendo atualizado. Depois disso, o
+aplicativo lembra a sua última escolha.
 
 ## 🔎 Você vê tudo o que está sendo feito
 
@@ -71,7 +90,9 @@ Nada acontece escondido:
 3.  Feche o RStudio e outras sessões do R.
 4.  Dê **duplo clique** no arquivo e clique em **Sim** no aviso de
     administrador. Essa autorização só é pedida na primeira vez.
-5.  Confira a lista de etapas e clique em **Atualizar**.
+5.  Confira a lista de etapas. Se quiser o Rtools, marque a caixa ao
+    lado do nome dele.
+6.  Clique em **Atualizar**.
 
 ### Das próximas vezes, use o atalho
 
@@ -122,8 +143,10 @@ cntddupdateR.exe --silencioso --registro="C:\registros\cntdd.txt"
 ```
 
 O registro de cada execução vai para o arquivo indicado. Sem o
-`--registro`, ele fica na pasta `C:\ProgramData\cntdd_updateR`. O código
-de saída indica o resultado:
+`--registro`, ele fica na pasta `C:\ProgramData\cntdd_updateR`. O Rtools
+só é incluído se já estiver instalado: acrescente `--rtools` para
+instalá-lo ou `--sem-rtools` para pulá-lo. O código de saída indica o
+resultado:
 
 -   `0`: sucesso;
 -   `1`: concluído com avisos;
