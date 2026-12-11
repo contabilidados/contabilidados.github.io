@@ -6,79 +6,149 @@ categories:
   - R
   - Ferramentas
 date: 2025-10-28
+date-modified: 2026-12-11
 toc: true
-image: "cntddupdater.png"
-editor: 
-  markdown: 
+image: "icone.png"
+image-alt: "Ícone do cntdd updateR"
+description: "Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados."
+editor:
+  markdown:
     wrap: 72
-editor_options: 
-  chunk_output_type: console
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, include = TRUE, message = FALSE, warning = FALSE, comment = NA, fig.align = "center", out.width = "100%")
+![Janela do cntdd updateR ao final de uma atualização](janela.png){fig-align="center" fig-alt="Janela do cntdd updateR com a lista de etapas concluídas, as versões antes e depois e o registro detalhado"}
+
+Se você usa o **R** no Windows, sabe que manter tudo em dia dá
+trabalho: cada programa tem o seu instalador, os pacotes precisam ser
+atualizados à parte e, quando o R muda de versão, a biblioteca de
+pacotes começa vazia. O **cntdd updateR** resolve isso com **um
+clique**: ele instala o que falta, atualiza o que já existe e, no fim,
+testa se o ambiente funciona.
+
+::: callout-tip
+## Novidades da versão 2
+
+O aplicativo foi refeito: janela nova, mais programas, o pacote
+`contabilidados` direto do CRAN, a reinstalação dos pacotes quando o R
+muda de versão e um atalho que abre sem os avisos do Windows.
+:::
+
+## 💡 O que o cntdd updateR faz
+
+| Etapa | O que acontece |
+|----|----|
+| **R, RStudio e Rtools** | Instala o que falta e atualiza o que já existe, pelo winget, o gerenciador de aplicativos do Windows |
+| **Quarto e Pandoc** | Instala ou atualiza as ferramentas usadas para gerar relatórios, artigos e apresentações |
+| **TinyTeX** | Instala a distribuição LaTeX que o Quarto usa para gerar PDF |
+| **Pacotes do R anterior** | Quando o R muda de versão (da 4.4 para a 4.5, por exemplo), reinstala no R novo os pacotes que você tinha na versão anterior, depois de mostrar a lista e pedir confirmação |
+| **Pacotes do CRAN** | Atualiza todos os pacotes instalados |
+| **tidyverse, contabilidados e quarto** | Instala ou atualiza os pacotes usados nas aulas e nos tutoriais do site, e remove o antigo `cntdd`, se ele existir |
+| **Verificação do ambiente** | Carrega os pacotes, compila um código C com o Rtools, testa o Pandoc, gera um documento com o Quarto e confere o TinyTeX |
+
+## 🔎 Você vê tudo o que está sendo feito
+
+Nada acontece escondido:
+
+-   a tabela mostra a versão de cada item **antes e depois** da
+    atualização;
+-   ao passar o mouse sobre a coluna "Origem", aparece o **comando
+    exato** de cada etapa;
+-   o **registro detalhado** traz a saída completa dos programas, e o
+    botão **Salvar registro** grava tudo em um arquivo de texto (útil
+    para pedir ajuda quando algo dá errado);
+-   antes de começar, o aplicativo avisa se o RStudio ou outra sessão do
+    R está aberta, porque pacotes em uso não podem ser atualizados.
+
+![Confirmação antes de reinstalar os pacotes do R anterior](pacotes-r-anterior.png){fig-align="center" fig-alt="Janela do cntdd updateR pedindo confirmação para reinstalar dez pacotes do R 4.4.1 no R 4.5.2"}
+
+## 🖱️ Como usar o cntdd updateR {#como-usar-o-cntdd-updater}
+
+1.  Clique no botão **Baixar cntdd updateR**, no fim desta seção.
+2.  Antes de abrir o arquivo, clique nele com o **botão direito do
+    mouse**, escolha **Propriedades**, marque **Desbloquear** e clique
+    em **OK**. Assim o Windows não mostra o aviso de arquivo baixado da
+    internet.
+3.  Feche o RStudio e outras sessões do R.
+4.  Dê **duplo clique** no arquivo e clique em **Sim** no aviso de
+    administrador. Essa autorização só é pedida na primeira vez.
+5.  Confira a lista de etapas e clique em **Atualizar**.
+
+### Das próximas vezes, use o atalho
+
+No primeiro uso, o cntdd updateR se instala em
+`C:\Program Files\cntdd updateR`, registra uma tarefa no Agendador de
+Tarefas do Windows e cria o atalho **cntdd updateR** na Área de
+Trabalho e no Menu Iniciar. A partir daí, basta clicar no atalho: a
+janela abre direto, sem o aviso do administrador nem o do SmartScreen.
+
+Quando sair uma versão nova, é só baixar e abrir o arquivo novo. Ele
+atualiza a cópia instalada e pede o **Sim** mais uma vez.
+
+::: callout-warning
+## Por que o Windows pode mostrar um aviso?
+
+O executável não tem assinatura digital, um certificado pago que
+identifica o autor. Por isso:
+
+-   o navegador pode avisar que o arquivo não é baixado com frequência:
+    escolha **Manter**;
+-   se o passo 2 for pulado, o Windows pode mostrar "O Windows protegeu
+    o computador": clique em **Mais informações** e depois em
+    **Executar assim mesmo**.
+
+O código-fonte é aberto, e o executável é compilado automaticamente
+pelo GitHub a partir dele, no
+[repositório do cntdd updateR](https://github.com/alexsandroprado/cntdd_updateR).
+:::
+
+```{=html}
+<p style="text-align: center; margin: 30px 0;">
+  <a href="https://github.com/alexsandroprado/cntdd_updateR/releases/latest/download/cntddupdateR.exe"
+     style="background-color:#F57224; color:#fff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">⬇️ Baixar cntdd updateR</a>
+</p>
 ```
 
+> O botão baixa sempre a versão mais recente. As versões anteriores e o
+> que mudou em cada uma ficam na página de
+> [Releases](https://github.com/alexsandroprado/cntdd_updateR/releases).
 
-![](app.png){fig-align="center" width="250"}
+## 🏫 Para laboratórios
 
-## 💡 O que o programa **cntdd updateR** faz?
+O suporte de TI pode atualizar várias máquinas sem abrir a janela. Em
+um prompt de comando aberto como administrador:
 
-Se você usa o **R** ou o **RStudio** no seu computador, sabe que manter
-tudo atualizado pode dar um certo trabalho.\
-Pensando nisso, criamos o **cntdd updateR** — um assistente gráfico que
-atualiza automaticamente todo o seu ambiente R com apenas **um clique**.
+``` bash
+cntddupdateR.exe --silencioso --registro="C:\registros\cntdd.txt"
+```
 
-Ele verifica, instala e atualiza automaticamente:
+O registro de cada execução vai para o arquivo indicado. Sem o
+`--registro`, ele fica na pasta `C:\ProgramData\cntdd_updateR`. O código
+de saída indica o resultado:
 
--   🧠 **R (linguagem de programação)** – o coração das suas análises de
-    dados;\
--   💻 **RStudio (ambiente de desenvolvimento)** – onde você escreve e
-    executa seus scripts;\
--   🛠 **Rtools (ferramentas de compilação)** – necessárias para instalar
-    pacotes mais avançados.
+-   `0`: sucesso;
+-   `1`: concluído com avisos;
+-   `2`: concluído com falhas;
+-   `3`: sem permissão de administrador;
+-   `4`: winget ausente.
 
-E não para por aí: depois de cuidar dos programas, o **cntdd updateR**
-ainda atualiza **todos os pacotes instalados no R**, direto do **CRAN**,
-garantindo que o seu ambiente esteja limpo, estável e com as versões
-mais recentes.
+## 🧹 Como remover o atalho
+
+Para apagar a tarefa agendada, os atalhos e a cópia instalada, aperte
+**Win + R**, cole a linha abaixo e clique em **OK**:
+
+``` bash
+"C:\Program Files\cntdd updateR\cntddupdateR.exe" --remover
+```
+
+O R, o RStudio e os demais programas instalados continuam no
+computador.
 
 ## ⚙️ Como ele funciona por dentro
 
-O programa foi desenvolvido em **Python**, com interface gráfica feita
-em **Tkinter**, para ser leve e intuitivo.\
-Ele utiliza o **Winget**, o gerenciador oficial de aplicativos do
-Windows, para buscar, instalar e atualizar os componentes necessários —
-tudo de forma automática, sem janelas de terminal nem downloads manuais.
-
-Durante o processo, o usuário acompanha cada etapa em uma janela clara e
-organizada, com mensagens que explicam o que está sendo feito.
-
-## 🖱️ Como usar o cntdd updateR
-
-1.  Clique com o **botão direito do mouse** sobre o arquivo do
-    programa.\
-2.  Selecione **“Executar como administrador”**.\
-3.  Clique em **“Atualizar”** e aguarde o processo.
-
-> ⚠️ **Importante:** o programa precisa ser executado **como
-> administrador**, pois ele realiza atualizações de aplicativos no
-> sistema e acessa pastas protegidas (como o diretório de instalação do
-> R em `C:\Program Files`).
-
-Ao final, o **cntdd updateR** mostrará uma mensagem informando que tudo
-foi atualizado com sucesso — o R, o RStudio, o Rtools e todos os seus
-pacotes estarão prontos para uso.
-
-::: {style="text-align: center; margin-top: 30px;"}
-<a href="http://getcntddupdatergui.netlify.app/cntddupdateR.exe" 
-     download 
-     style="background-color:#F57224; color:#fff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">
-⬇️ Baixar cntdd updateR </a>
-:::
-
-> Caso o dowload seja bloqueado pelo pop-up do navegador:
->
-> 1\. Clicar com botão direito do mouse em *Baixar cntdd update*
->
-> 2\. Depois escolha *Salvar link como...*
+O cntdd updateR é escrito em **Python**, com a janela feita em
+**CustomTkinter**. Os programas são instalados pelo **winget**, o
+gerenciador oficial de aplicativos do Windows, e os pacotes, pelo
+próprio R (`Rscript`), a partir do espelho `cloud.r-project.org`, que
+direciona para o servidor do CRAN mais próximo. O projeto tem licença
+MIT, e cada versão é compilada e publicada automaticamente pelo GitHub
+Actions.

@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
 <meta name="author" content="Alexsandro Prado">
+<meta name="description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+
 <title>Atualize seu ecossistema R com o cntdd updateR – contabiliDados</title>
 <style>
 /* Default styles provided by pandoc.
@@ -24,7 +28,43 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
+
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
@@ -47,7 +87,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-5c0a44f023c05c387157015d9bacaa0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-13b072e4f011a2e5dcaee5706292d68b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-5c0a44f023c05c387157015d9bacaa0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../../../site_libs/bootstrap/bootstrap-5c0a44f023c05c387157015d9bacaa0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -73,20 +114,36 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Enviar",
     "search-label": "Procurar"
   }
-}</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-H9V60F0CZM"></script><script type="text/javascript">
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-H9V60F0CZM"></script>
+
+<script type="text/javascript">
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
-</script><style>html{ scroll-behavior: smooth; }</style>
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Atualize seu ecossistema R com o cntdd updateR – contabiliDados">
+<meta property="og:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+<meta property="og:image" content="https://contabilidados.com.br/pacotes/utils/cntddupdater/icone.png">
+<meta property="og:site_name" content="contabiliDados">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="512">
+<meta property="og:image:alt" content="Ícone do cntdd updateR">
 <meta name="twitter:title" content="Atualize seu ecossistema R com o cntdd updateR – contabiliDados">
-<meta name="twitter:description" content="“In God we trust, all others must bring data” - W. Edwards Deming">
-<meta name="twitter:image" content="https://contabilidados.com.br/pacotes/utils/cntddupdater/cntddupdater.png">
+<meta name="twitter:description" content="Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.">
+<meta name="twitter:image" content="https://contabilidados.com.br/pacotes/utils/cntddupdater/icone.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image-height" content="452">
-<meta name="twitter:image-width" content="452">
+<meta name="twitter:image-height" content="512">
+<meta name="twitter:image-width" content="512">
+<meta name="twitter:image:alt" content="Ícone do cntdd updateR">
 </head>
+
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -252,10 +309,14 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../../../logo.png" alt="" class="navbar-logo light-content"><img src="../../../logo.png" alt="" class="navbar-logo dark-content"></a>
+    <img src="../../../logo.png" alt="" class="navbar-logo light-content">
+    <img src="../../../logo.png" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../../index.html">
     <span class="navbar-title">contabiliDados</span>
     </a>
@@ -266,7 +327,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link" href="../../../posts.html"> 
 <span class="menu-text">Posts</span></a>
   </li>  
@@ -282,8 +343,8 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-dashboard" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Dashboard</span>
     </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-dashboard">
-<li>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-dashboard">    
+        <li>
     <a class="dropdown-item" href="https://contabilidados.com.br/cntdd_indicadores/" target="_blank">
  <span class="dropdown-text">Indicadores</span></a>
   </li>  
@@ -296,7 +357,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
  <span class="dropdown-text">Mercado</span></a>
   </li>  
     </ul>
-</li>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../../membros.html"> 
 <span class="menu-text">Sobre</span></a>
@@ -307,7 +368,7 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-</div> <!-- /navcollapse -->
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools tools-wide">
     <a href="https://www.instagram.com/contabilidados" title="Instagram do ContabiliDados" class="quarto-navigation-tool px-1" aria-label="Instagram do ContabiliDados"><i class="bi bi-instagram"></i></a>
     <a href="https://www.youtube.com/@contabilidados" title="Canal do ContabiliDados no YouTube" class="quarto-navigation-tool px-1" aria-label="Canal do ContabiliDados no YouTube"><i class="bi bi-youtube"></i></a>
@@ -315,27 +376,48 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Nesta página</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-<li><a href="#o-que-o-programa-cntdd-updater-faz" id="toc-o-que-o-programa-cntdd-updater-faz" class="nav-link active" data-scroll-target="#o-que-o-programa-cntdd-updater-faz">💡 O que o programa <strong>cntdd updateR</strong> faz?</a></li>
+  <li><a href="#o-que-o-cntdd-updater-faz" id="toc-o-que-o-cntdd-updater-faz" class="nav-link active" data-scroll-target="#o-que-o-cntdd-updater-faz">💡 O que o cntdd updateR faz</a></li>
+  <li><a href="#você-vê-tudo-o-que-está-sendo-feito" id="toc-você-vê-tudo-o-que-está-sendo-feito" class="nav-link" data-scroll-target="#você-vê-tudo-o-que-está-sendo-feito">🔎 Você vê tudo o que está sendo feito</a></li>
+  <li><a href="#como-usar-o-cntdd-updater" id="toc-como-usar-o-cntdd-updater" class="nav-link" data-scroll-target="#como-usar-o-cntdd-updater">🖱️ Como usar o cntdd updateR</a>
+  <ul class="collapse">
+  <li><a href="#das-próximas-vezes-use-o-atalho" id="toc-das-próximas-vezes-use-o-atalho" class="nav-link" data-scroll-target="#das-próximas-vezes-use-o-atalho">Das próximas vezes, use o atalho</a></li>
+  </ul></li>
+  <li><a href="#para-laboratórios" id="toc-para-laboratórios" class="nav-link" data-scroll-target="#para-laboratórios">🏫 Para laboratórios</a></li>
+  <li><a href="#como-remover-o-atalho" id="toc-como-remover-o-atalho" class="nav-link" data-scroll-target="#como-remover-o-atalho">🧹 Como remover o atalho</a></li>
   <li><a href="#como-ele-funciona-por-dentro" id="toc-como-ele-funciona-por-dentro" class="nav-link" data-scroll-target="#como-ele-funciona-por-dentro">⚙️ Como ele funciona por dentro</a></li>
-  <li><a href="#como-usar-o-cntdd-updater" id="toc-como-usar-o-cntdd-updater" class="nav-link" data-scroll-target="#como-usar-o-cntdd-updater">🖱️ Como usar o cntdd updateR</a></li>
-  </ul></nav>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
 <h1 class="title">Atualize seu ecossistema R com o cntdd updateR</h1>
 <p class="subtitle lead">“In God we trust, all others must bring data” - W. Edwards Deming</p>
   <div class="quarto-categories">
-    <div class="quarto-category">cntdd</div>
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">Ferramentas</div>
   </div>
   </div>
 
+<div>
+  <div class="description">
+    Aplicativo para Windows que instala e atualiza, com um clique, o R, o RStudio, o Rtools, o Quarto, o Pandoc, o TinyTeX e os pacotes usados no contabiliDados.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -354,55 +436,168 @@ gtag('config', 'G-H9V60F0CZM', { 'anonymize_ip': true});
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">11 de dezembro de 2026</p>
+    </div>
+  </div>
     
   </div>
   
 
 
 </header>
+
+
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="app.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="250"></p>
+<figure class="figure">
+<p><img src="janela.png" class="img-fluid figure-img" alt="Janela do cntdd updateR com a lista de etapas concluídas, as versões antes e depois e o registro detalhado"></p>
+<figcaption>Janela do cntdd updateR ao final de uma atualização</figcaption>
 </figure>
 </div>
-<section id="o-que-o-programa-cntdd-updater-faz" class="level2"><h2 class="anchored" data-anchor-id="o-que-o-programa-cntdd-updater-faz">💡 O que o programa <strong>cntdd updateR</strong> faz?</h2>
-<p>Se você usa o <strong>R</strong> ou o <strong>RStudio</strong> no seu computador, sabe que manter tudo atualizado pode dar um certo trabalho.<br>
-Pensando nisso, criamos o <strong>cntdd updateR</strong> — um assistente gráfico que atualiza automaticamente todo o seu ambiente R com apenas <strong>um clique</strong>.</p>
-<p>Ele verifica, instala e atualiza automaticamente:</p>
-<ul>
-<li>🧠 <strong>R (linguagem de programação)</strong> – o coração das suas análises de dados;<br>
-</li>
-<li>💻 <strong>RStudio (ambiente de desenvolvimento)</strong> – onde você escreve e executa seus scripts;<br>
-</li>
-<li>🛠 <strong>Rtools (ferramentas de compilação)</strong> – necessárias para instalar pacotes mais avançados.</li>
-</ul>
-<p>E não para por aí: depois de cuidar dos programas, o <strong>cntdd updateR</strong> ainda atualiza <strong>todos os pacotes instalados no R</strong>, direto do <strong>CRAN</strong>, garantindo que o seu ambiente esteja limpo, estável e com as versões mais recentes.</p>
-</section><section id="como-ele-funciona-por-dentro" class="level2"><h2 class="anchored" data-anchor-id="como-ele-funciona-por-dentro">⚙️ Como ele funciona por dentro</h2>
-<p>O programa foi desenvolvido em <strong>Python</strong>, com interface gráfica feita em <strong>Tkinter</strong>, para ser leve e intuitivo.<br>
-Ele utiliza o <strong>Winget</strong>, o gerenciador oficial de aplicativos do Windows, para buscar, instalar e atualizar os componentes necessários — tudo de forma automática, sem janelas de terminal nem downloads manuais.</p>
-<p>Durante o processo, o usuário acompanha cada etapa em uma janela clara e organizada, com mensagens que explicam o que está sendo feito.</p>
-</section><section id="como-usar-o-cntdd-updater" class="level2"><h2 class="anchored" data-anchor-id="como-usar-o-cntdd-updater">🖱️ Como usar o cntdd updateR</h2>
-<ol type="1">
-<li>Clique com o <strong>botão direito do mouse</strong> sobre o arquivo do programa.<br>
-</li>
-<li>Selecione <strong>“Executar como administrador”</strong>.<br>
-</li>
-<li>Clique em <strong>“Atualizar”</strong> e aguarde o processo.</li>
-</ol>
-<blockquote class="blockquote">
-<p>⚠️ <strong>Importante:</strong> o programa precisa ser executado <strong>como administrador</strong>, pois ele realiza atualizações de aplicativos no sistema e acessa pastas protegidas (como o diretório de instalação do R em <code>C:\Program Files</code>).</p>
-</blockquote>
-<p>Ao final, o <strong>cntdd updateR</strong> mostrará uma mensagem informando que tudo foi atualizado com sucesso — o R, o RStudio, o Rtools e todos os seus pacotes estarão prontos para uso.</p>
-<div style="text-align: center; margin-top: 30px;">
-<p><a href="http://getcntddupdatergui.netlify.app/cntddupdateR.exe" download="" style="background-color:#F57224; color:#fff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;"> ⬇️ Baixar cntdd updateR </a></p>
+<p>Se você usa o <strong>R</strong> no Windows, sabe que manter tudo em dia dá trabalho: cada programa tem o seu instalador, os pacotes precisam ser atualizados à parte e, quando o R muda de versão, a biblioteca de pacotes começa vazia. O <strong>cntdd updateR</strong> resolve isso com <strong>um clique</strong>: ele instala o que falta, atualiza o que já existe e, no fim, testa se o ambiente funciona.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Novidades da versão 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O aplicativo foi refeito: janela nova, mais programas, o pacote <code>contabilidados</code> direto do CRAN, a reinstalação dos pacotes quando o R muda de versão e um atalho que abre sem os avisos do Windows.</p>
+</div>
+</div>
+<section id="o-que-o-cntdd-updater-faz" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-o-cntdd-updater-faz">💡 O que o cntdd updateR faz</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etapa</th>
+<th>O que acontece</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>R, RStudio e Rtools</strong></td>
+<td>Instala o que falta e atualiza o que já existe, pelo winget, o gerenciador de aplicativos do Windows</td>
+</tr>
+<tr class="even">
+<td><strong>Quarto e Pandoc</strong></td>
+<td>Instala ou atualiza as ferramentas usadas para gerar relatórios, artigos e apresentações</td>
+</tr>
+<tr class="odd">
+<td><strong>TinyTeX</strong></td>
+<td>Instala a distribuição LaTeX que o Quarto usa para gerar PDF</td>
+</tr>
+<tr class="even">
+<td><strong>Pacotes do R anterior</strong></td>
+<td>Quando o R muda de versão (da 4.4 para a 4.5, por exemplo), reinstala no R novo os pacotes que você tinha na versão anterior, depois de mostrar a lista e pedir confirmação</td>
+</tr>
+<tr class="odd">
+<td><strong>Pacotes do CRAN</strong></td>
+<td>Atualiza todos os pacotes instalados</td>
+</tr>
+<tr class="even">
+<td><strong>tidyverse, contabilidados e quarto</strong></td>
+<td>Instala ou atualiza os pacotes usados nas aulas e nos tutoriais do site, e remove o antigo <code>cntdd</code>, se ele existir</td>
+</tr>
+<tr class="odd">
+<td><strong>Verificação do ambiente</strong></td>
+<td>Carrega os pacotes, compila um código C com o Rtools, testa o Pandoc, gera um documento com o Quarto e confere o TinyTeX</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="você-vê-tudo-o-que-está-sendo-feito" class="level2">
+<h2 class="anchored" data-anchor-id="você-vê-tudo-o-que-está-sendo-feito">🔎 Você vê tudo o que está sendo feito</h2>
+<p>Nada acontece escondido:</p>
+<ul>
+<li>a tabela mostra a versão de cada item <strong>antes e depois</strong> da atualização;</li>
+<li>ao passar o mouse sobre a coluna “Origem”, aparece o <strong>comando exato</strong> de cada etapa;</li>
+<li>o <strong>registro detalhado</strong> traz a saída completa dos programas, e o botão <strong>Salvar registro</strong> grava tudo em um arquivo de texto (útil para pedir ajuda quando algo dá errado);</li>
+<li>antes de começar, o aplicativo avisa se o RStudio ou outra sessão do R está aberta, porque pacotes em uso não podem ser atualizados.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="pacotes-r-anterior.png" class="img-fluid figure-img" alt="Janela do cntdd updateR pedindo confirmação para reinstalar dez pacotes do R 4.4.1 no R 4.5.2"></p>
+<figcaption>Confirmação antes de reinstalar os pacotes do R anterior</figcaption>
+</figure>
+</div>
+</section>
+<section id="como-usar-o-cntdd-updater" class="level2">
+<h2 class="anchored" data-anchor-id="como-usar-o-cntdd-updater">🖱️ Como usar o cntdd updateR</h2>
+<ol type="1">
+<li>Clique no botão <strong>Baixar cntdd updateR</strong>, no fim desta seção.</li>
+<li>Antes de abrir o arquivo, clique nele com o <strong>botão direito do mouse</strong>, escolha <strong>Propriedades</strong>, marque <strong>Desbloquear</strong> e clique em <strong>OK</strong>. Assim o Windows não mostra o aviso de arquivo baixado da internet.</li>
+<li>Feche o RStudio e outras sessões do R.</li>
+<li>Dê <strong>duplo clique</strong> no arquivo e clique em <strong>Sim</strong> no aviso de administrador. Essa autorização só é pedida na primeira vez.</li>
+<li>Confira a lista de etapas e clique em <strong>Atualizar</strong>.</li>
+</ol>
+<section id="das-próximas-vezes-use-o-atalho" class="level3">
+<h3 class="anchored" data-anchor-id="das-próximas-vezes-use-o-atalho">Das próximas vezes, use o atalho</h3>
+<p>No primeiro uso, o cntdd updateR se instala em <code>C:\Program Files\cntdd updateR</code>, registra uma tarefa no Agendador de Tarefas do Windows e cria o atalho <strong>cntdd updateR</strong> na Área de Trabalho e no Menu Iniciar. A partir daí, basta clicar no atalho: a janela abre direto, sem o aviso do administrador nem o do SmartScreen.</p>
+<p>Quando sair uma versão nova, é só baixar e abrir o arquivo novo. Ele atualiza a cópia instalada e pede o <strong>Sim</strong> mais uma vez.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Por que o Windows pode mostrar um aviso?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O executável não tem assinatura digital, um certificado pago que identifica o autor. Por isso:</p>
+<ul>
+<li>o navegador pode avisar que o arquivo não é baixado com frequência: escolha <strong>Manter</strong>;</li>
+<li>se o passo 2 for pulado, o Windows pode mostrar “O Windows protegeu o computador”: clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+</ul>
+<p>O código-fonte é aberto, e o executável é compilado automaticamente pelo GitHub a partir dele, no <a href="https://github.com/alexsandroprado/cntdd_updateR">repositório do cntdd updateR</a>.</p>
+</div>
+</div>
+<p style="text-align: center; margin: 30px 0;">
+  <a href="https://github.com/alexsandroprado/cntdd_updateR/releases/latest/download/cntddupdateR.exe" style="background-color:#F57224; color:#fff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">⬇️ Baixar cntdd updateR</a>
+</p>
 <blockquote class="blockquote">
-<p>Caso o dowload seja bloqueado pelo pop-up do navegador:</p>
-<p>1. Clicar com botão direito do mouse em <em>Baixar cntdd update</em></p>
-<p>2. Depois escolha <em>Salvar link como…</em></p>
+<p>O botão baixa sempre a versão mais recente. As versões anteriores e o que mudou em cada uma ficam na página de <a href="https://github.com/alexsandroprado/cntdd_updateR/releases">Releases</a>.</p>
 </blockquote>
+</section>
+</section>
+<section id="para-laboratórios" class="level2">
+<h2 class="anchored" data-anchor-id="para-laboratórios">🏫 Para laboratórios</h2>
+<p>O suporte de TI pode atualizar várias máquinas sem abrir a janela. Em um prompt de comando aberto como administrador:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cntddupdateR.exe</span> <span class="at">--silencioso</span> <span class="at">--registro</span><span class="op">=</span><span class="st">"C:\registros\cntdd.txt"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>O registro de cada execução vai para o arquivo indicado. Sem o <code>--registro</code>, ele fica na pasta <code>C:\ProgramData\cntdd_updateR</code>. O código de saída indica o resultado:</p>
+<ul>
+<li><code>0</code>: sucesso;</li>
+<li><code>1</code>: concluído com avisos;</li>
+<li><code>2</code>: concluído com falhas;</li>
+<li><code>3</code>: sem permissão de administrador;</li>
+<li><code>4</code>: winget ausente.</li>
+</ul>
+</section>
+<section id="como-remover-o-atalho" class="level2">
+<h2 class="anchored" data-anchor-id="como-remover-o-atalho">🧹 Como remover o atalho</h2>
+<p>Para apagar a tarefa agendada, os atalhos e a cópia instalada, aperte <strong>Win + R</strong>, cole a linha abaixo e clique em <strong>OK</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="st">"C:\Program Files\cntdd updateR\cntddupdateR.exe"</span> <span class="at">--remover</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>O R, o RStudio e os demais programas instalados continuam no computador.</p>
+</section>
+<section id="como-ele-funciona-por-dentro" class="level2">
+<h2 class="anchored" data-anchor-id="como-ele-funciona-por-dentro">⚙️ Como ele funciona por dentro</h2>
+<p>O cntdd updateR é escrito em <strong>Python</strong>, com a janela feita em <strong>CustomTkinter</strong>. Os programas são instalados pelo <strong>winget</strong>, o gerenciador oficial de aplicativos do Windows, e os pacotes, pelo próprio R (<code>Rscript</code>), a partir do espelho <code>cloud.r-project.org</code>, que direciona para o servidor do CRAN mais próximo. O projeto tem licença MIT, e cada versão é compilada e publicada automaticamente pelo GitHub Actions.</p>
 
 
-</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -819,7 +1014,10 @@ Ele utiliza o <strong>Winget</strong>, o gerenciador oficial de aplicativos do W
       }
     }
   });
-  </script><input type="hidden" id="giscus-base-theme" value="light"><input type="hidden" id="giscus-alt-theme" value="dark"><script>
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark">
+<script>
   function loadGiscus() {
     // Function to get the theme based on body class
     const getTheme = () => {
@@ -856,30 +1054,30 @@ Ele utiliza o <strong>Winget</strong>, o gerenciador oficial de aplicativos do W
 <p><span class="marca-rodape">Contabili<span class="marca-dados">Dados</span></span><br>Contabilidade e Finanças · Ciências Contábeis da UFERSA</p>
 </div>   
     <div class="nav-footer-center">
-<p><a href="/posts.html">Posts</a> · <a href="/meetings.html">Eventos</a> · <a href="/materiais.html">Materiais</a> · <a href="/pacotecontabilidados.html">Pacote contabilidados</a> · <a href="/membros.html">Sobre</a> · <a href="/participe.html">Participe</a><br><span class="rodape-nota"><span class="nw">Licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" class="licenca-cc" title="Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)" aria-label="Licença Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)"><img src="/assets/logos/cc-cc.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"><img src="/assets/logos/cc-by.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"><img src="/assets/logos/cc-sa.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"></a></span> · <span class="feito-com">Feito com <a href="https://www.r-project.org/" title="R"><img src="/assets/logos/r.svg" alt="R" class="logo-r" width="20" height="16" style="height:1.2em;width:auto;vertical-align:-0.3em"></a> e <a href="https://quarto.org/" title="Quarto"><img src="/assets/logos/quarto.svg" alt="Quarto" class="logo-quarto" width="56" height="12" style="height:.92em;width:auto;vertical-align:-0.22em"></a></span></span></p>
+<p><a href="../../../posts.html">Posts</a> · <a href="../../../meetings.html">Eventos</a> · <a href="../../../materiais.html">Materiais</a> · <a href="../../../pacotecontabilidados.html">Pacote contabilidados</a> · <a href="../../../membros.html">Sobre</a> · <a href="../../../participe.html">Participe</a><br><span class="rodape-nota"><span class="nw">Licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" class="licenca-cc" title="Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)" aria-label="Licença Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)"><img src="../../../assets/logos/cc-cc.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"><img src="../../../assets/logos/cc-by.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"><img src="../../../assets/logos/cc-sa.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"></a></span> · <span class="feito-com">Feito com <a href="https://www.r-project.org/" title="R"><img src="../../../assets/logos/r.svg" alt="R" class="logo-r" width="20" height="16" style="height:1.2em;width:auto;vertical-align:-0.3em"></a> e <a href="https://quarto.org/" title="Quarto"><img src="../../../assets/logos/quarto.svg" alt="Quarto" class="logo-quarto" width="56" height="12" style="height:.92em;width:auto;vertical-align:-0.22em"></a></span></span></p>
 </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
-    <a class="nav-link" href="https://www.instagram.com/contabilidados" aria-label="Instagram do ContabiliDados">
+    <a class="nav-link" href="https://www.instagram.com/contabilidados">
       <i class="bi bi-instagram" role="img" aria-label="Instagram do ContabiliDados">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
-    <a class="nav-link" href="https://www.youtube.com/@contabilidados" aria-label="Canal do ContabiliDados no YouTube">
+    <a class="nav-link" href="https://www.youtube.com/@contabilidados">
       <i class="bi bi-youtube" role="img" aria-label="Canal do ContabiliDados no YouTube">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/contabilidados" aria-label="ContabiliDados no GitHub">
+    <a class="nav-link" href="https://github.com/contabilidados">
       <i class="bi bi-github" role="img" aria-label="ContabiliDados no GitHub">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
-    <a class="nav-link" href="mailto:contabilidados@ufersa.edu.br" aria-label="E-mail do ContabiliDados">
+    <a class="nav-link" href="mailto:contabilidados@ufersa.edu.br">
       <i class="bi bi-envelope" role="img" aria-label="E-mail do ContabiliDados">
 </i> 
     </a>
@@ -888,9 +1086,11 @@ Ele utiliza o <strong>Winget</strong>, o gerenciador oficial de aplicativos do W
     </div>
   </div>
 </footer>
+<script src="../../../assets/leitura.js" defer=""></script>
+<script src="../../../assets/site.js" defer=""></script>
+
+
 
 
 <script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
-<script src="/assets/leitura.js" defer></script>
-<script src="/assets/site.js" defer></script>
 </body></html>
